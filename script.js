@@ -83,6 +83,7 @@ $("education-list").append(...education.map(placeRow));
 $("certificate-list").append(...certificates.map(certificateRow("award")));
 const papers = [...experience, ...education].filter((e) => e.document);
 $("paper-list").append(...papers.map((e) => certificateRow("file-text")({ ...e.document, issuer: e.title, status: e.dates })));
+$("papers").hidden = !papers.length;
 $("eligibility-list").append(...eligibility.map(certificateRow("check")));
 $("preview-close").addEventListener("click", () => $("preview").close());
 $("preview").addEventListener("click", (event) => { if (event.target === $("preview")) $("preview").close(); });
@@ -381,7 +382,10 @@ showPage();
 document.fonts.ready.then(runChecks);
 
 /* Browsers keep a copy of this site for a while. If a newer version is online, load it. */
-const files = [location.pathname, "style.css", "script.js", "content.js", "lookup.js", "icons.js"];
+const files = [
+  location.pathname, document.querySelector('link[rel="stylesheet"]').href, import.meta.url,
+  ...["./content.js", "./lookup.js", "./icons.js"].map((file) => import.meta.resolve?.(file) ?? file),
+];
 const read = (cache) => Promise.all(files.map(async (file) => {
   const response = await fetch(file, { cache });
   if (!response.ok) throw new Error(`${file} answered ${response.status}`);

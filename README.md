@@ -5,6 +5,7 @@ The portfolio of Ron Rhasdy A. Ilupa. It is a plain HTML, CSS and JavaScript sit
 - **Change what it says:** edit [`content.js`](content.js). The page, the CV and the assistant all read from it. The email address and the page headings are in `index.html`.
 - **Add a project screenshot:** upload it to an `images` folder, then add `image: "images/your-file.jpg"` to the project in `content.js`. It replaces the icon.
 - **Add a certificate:** upload it to [`certificates`](certificates), then add a line to `certificates` in `content.js`.
+- **Change more than one file:** also give every `v=` in `index.html` the same new value, so that phones do not mix old and new files.
 - **Make a CV:** open CV in the menu, choose a version and save it as a PDF. The versions are `cvVersions` in `content.js`.
 - **Keep in mind:** this repository is public. The CV leaves out a phone number, address and references on purpose.
 
