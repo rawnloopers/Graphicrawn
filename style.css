@@ -103,6 +103,15 @@ nav .icon { display: none; }
 .points li { max-width: 40em; }
 .points li::marker { color: var(--navy); }
 
+/* Studio LandTao */
+.studio-title { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; }
+.studio-title img { width: 6.5rem; height: auto; padding: 0.5rem; border-radius: 6px; background: #fff; }
+.studio-title > div { flex: 1 1 14rem; }
+.studio-title .lead { margin-top: 0.5rem; font-size: 1.25rem; }
+#studio-text, #videos-note { max-width: 38em; }
+.cover { display: block; width: 100%; height: auto; margin-top: 1.75rem; border-radius: 6px; }
+#videos .tiktok-embed { max-width: 720px; min-width: 288px; margin: 1.75rem 0 0; }
+
 /* Self-test panel */
 .checks { padding: 1.75rem; border-radius: 6px; background: var(--kinabalu); color: #fff; }
 .checks h2 { font-size: 1.25rem; letter-spacing: -0.01em; }
@@ -194,6 +203,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   nav { position: fixed; inset: auto 0 0; z-index: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; height: 4.25rem; border-top: 1px solid var(--line); background: var(--paper); }
   nav a { flex-direction: column; justify-content: center; gap: 0.4rem; min-width: 0; color: var(--quiet); font-size: 0.75rem; }
   nav a[aria-current] { text-decoration: none; box-shadow: inset 0 2px 0 var(--navy); }
+  nav .wide { display: none; } /* the bar holds five; Home and Work also link to the studio */
   nav .icon { display: block; width: 1.4rem; height: 1.4rem; }
 
   .actions .button { flex: 1; justify-content: center; white-space: nowrap; }

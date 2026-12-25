@@ -18,6 +18,7 @@
     <a class="brand" href="#home">Rawnn Heyloopers</a>
     <nav aria-label="Main">
       <a href="#work" data-icon="layout-grid">Work</a>
+      <a class="wide" href="#studio" data-icon="clapperboard">Studio</a>
       <a href="#experience" data-icon="briefcase">Experience</a>
       <a href="#certificates" data-icon="award">Certificates</a>
       <a href="#cv" data-icon="file-text">CV</a>
@@ -68,6 +69,7 @@
     <h2>Look around</h2>
     <ul class="rows links">
       <li data-icon="layout-grid"><div><h3><a href="#work">Work</a></h3><p>Projects I built, tested and designed, and the skills behind them.</p></div></li>
+      <li data-icon="clapperboard"><div><h3><a href="#studio">Studio LandTao</a></h3><p>My drone and travel videos.</p></div></li>
       <li data-icon="briefcase"><div><h3><a href="#experience">Experience</a></h3><p>Where I have worked and studied.</p></div></li>
       <li data-icon="award"><div><h3><a href="#certificates">Certificates</a></h3><p>Training, eligibility and scholarship.</p></div></li>
       <li data-icon="file-text"><div><h3><a href="#cv">CV</a></h3><p>Choose the kind of role and save it as a PDF.</p></div></li>
@@ -86,6 +88,37 @@
     <div class="wrap split">
       <h2>Skills</h2>
       <div id="skill-list" class="skills"></div>
+    </div>
+  </section>
+</div>
+
+<div id="studio" class="page" hidden>
+  <div class="wrap title studio-title">
+    <img src="images/studio-landtao-logo.png" width="217" height="255" alt="Studio LandTao logo">
+    <div>
+      <h1>Studio LandTao</h1>
+      <p id="studio-tagline" class="lead"></p>
+    </div>
+  </div>
+  <section class="wrap split band">
+    <h2>About the studio</h2>
+    <div>
+      <p id="studio-text"></p>
+      <img class="cover" src="images/studio-landtao-cover.jpg" width="985" height="428" alt="Grassy mountain slopes under a wide, cloudy sky" loading="lazy">
+    </div>
+  </section>
+  <section class="tinted band">
+    <div class="wrap split">
+      <h2>Videos</h2>
+      <div>
+        <p id="videos-note" role="status">The videos play here from TikTok, which may set its own cookies.</p>
+        <p class="actions">
+          <button id="videos-button" class="button" type="button" data-icon="clapperboard">Show videos</button>
+          <a id="studio-tiktok" class="button plain">Open TikTok</a>
+          <a id="studio-facebook" class="button plain" hidden>Open Facebook</a>
+        </p>
+        <div id="videos"></div>
+      </div>
     </div>
   </section>
 </div>

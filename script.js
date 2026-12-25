@@ -1,5 +1,5 @@
 import {
-  profile, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
+  profile, studio, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
 } from "./content.js";
 import { icon } from "./icons.js";
 import { lookUp } from "./lookup.js";
@@ -51,6 +51,31 @@ $("certificate-list").append(...certificates.map((c) => row({ title: c.title, su
 $("eligibility-list").append(...eligibility.map((c) => row({ title: c.title, sub: c.issuer, side: c.status, file: c.file, symbol: "check" })));
 $("social").append(...profile.links.flatMap((l) => [h("a", { href: l.url }, l.label), " "]));
 
+/* Studio LandTao. TikTok's player only loads when a visitor asks for it. */
+const tiktok = `https://www.tiktok.com/@${studio.tiktok}`;
+$("studio-tagline").textContent = studio.tagline;
+$("studio-text").textContent = studio.text;
+$("studio-tiktok").href = tiktok;
+if (studio.facebook) {
+  $("studio-facebook").href = studio.facebook;
+  $("studio-facebook").hidden = false;
+}
+$("videos-button").addEventListener("click", () => {
+  $("videos-button").hidden = true;
+  $("videos-note").textContent = "Loading the latest videos from TikTok…";
+  $("videos").replaceChildren(h("blockquote", {
+    class: "tiktok-embed", cite: tiktok, "data-unique-id": studio.tiktok, "data-embed-type": "creator",
+  }, h("section")));
+  const player = h("script", { src: "https://www.tiktok.com/embed.js" });
+  player.addEventListener("load", () => { $("videos-note").textContent = "The latest videos from TikTok. If they don’t show up here, open TikTok instead."; });
+  player.addEventListener("error", () => {
+    $("videos").replaceChildren();
+    $("videos-button").hidden = false;
+    $("videos-note").textContent = "TikTok’s player could not load here. Try again, or open TikTok instead.";
+  });
+  document.body.append(player);
+});
+
 /* CV */
 let version = cvVersions[0];
 
@@ -72,7 +97,7 @@ function renderCv() {
     cvPart("Summary", [h("p", null, version.summary)]),
     cvPart("Experience", experience.map((e) => cvItem({ title: e.title, side: e.dates, text: e.place, items: e.points }))),
     cvPart("Skills", [...skills.filter(fits), ...skills.filter((s) => !fits(s))].map((s) => cvItem({ title: s.title, text: s.text }))),
-    cvPart("Projects", projects.filter((p) => !role || p.roles.includes(role)).map((p) => cvItem({ title: p.title, text: p.text }))),
+    cvPart("Projects", projects.filter((p) => (role ? p.roles.includes(role) : p.roles.length)).map((p) => cvItem({ title: p.title, text: p.text }))),
     cvPart("Education", education.map((e) => cvItem({ title: e.title, side: e.dates, text: e.place }))),
     cvPart("Certificates and eligibility", [...certificates, ...eligibility].map((c) => cvItem({ title: `${c.title}, ${c.issuer}`, side: c.status }))),
   ].filter(Boolean));

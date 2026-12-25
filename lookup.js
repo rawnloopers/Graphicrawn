@@ -1,6 +1,6 @@
 // Answers questions from content.js by matching words. Used while no AI is connected,
 // and whenever the AI cannot answer.
-import { profile, projects, skills, certificates, eligibility, experience, education } from "./content.js";
+import { profile, studio, projects, skills, certificates, eligibility, experience, education } from "./content.js";
 
 const words = (text) => text.toLowerCase().match(/[a-z0-9.+#]+/g)?.map((w) => w.replace(/\.+$/, "")) ?? [];
 const list = (items) => new Intl.ListFormat("en").format(items);
@@ -32,6 +32,10 @@ const roles = [
 export function lookUp(question) {
   const text = question.toLowerCase();
   const asked = words(question).filter((w) => !common.has(w));
+
+  if (/\b(drones?|videos?|films?|filming|travel|landtao|tiktok|facebook)\b/.test(text)) {
+    return `${studio.text} See the Studio page, or @${studio.tiktok} on TikTok.`;
+  }
 
   const role = roles.find((r) => r.match.test(text));
   if (role && asked.every((w) => roles.some((r) => r.match.test(w)))) {

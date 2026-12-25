@@ -16,6 +16,15 @@ export const profile = {
   ],
 };
 
+// Studio LandTao has its own page. facebook is optional: paste the page's link to show it.
+export const studio = {
+  name: "Studio LandTao",
+  tagline: "Quiet visuals. Real places.",
+  text: "Studio LandTao shares quiet stories, simple trips, and the beauty found in everyday places. It is where I publish my drone and travel videos.",
+  tiktok: "studiolandtao",
+  facebook: "",
+};
+
 // icon is a name from icons.js. To show a screenshot in its place, add image: "images/your-file.jpg".
 // roles can be "Built", "Tested" and "Designed". They also decide which CV versions show the project.
 export const projects = [
@@ -74,6 +83,13 @@ export const projects = [
     text: "Branding, logos and promotional graphics for local businesses and clients.",
     roles: ["Designed"],
     link: { label: "See the designs on Instagram", url: "https://www.instagram.com/graphicrawn" },
+  },
+  {
+    title: "Studio LandTao",
+    icon: "clapperboard",
+    text: "Drone and travel videos about quiet, everyday places, published on TikTok and Facebook.",
+    roles: [],
+    link: { label: "Visit the studio page", url: "#studio" },
   },
 ];
 
