@@ -27,10 +27,11 @@ export const studio = {
 };
 
 // icon is a name from icons.js. To show a screenshot in its place, add image: "images/your-file.jpg".
-// roles can be "Built", "Tested" and "Designed". They also decide which CV versions show the project.
+// status is optional. roles can be "Built", "Tested" and "Designed". They also decide which CV versions show the project.
 export const projects = [
   {
     title: "AMIGO AI",
+    status: "In development",
     icon: "landmark",
     text: "An AI-powered municipal ordinance and public service information assistant for Naawan, Misamis Oriental.",
     roles: ["Built"],
@@ -118,6 +119,7 @@ export const experience = [
     title: "Web Administrator / Computer Operator II",
     place: "Mindanao State University – Naawan",
     dates: "Jun 2024 to Dec 2024",
+    document: { title: "Certificate of Employment, MSU Naawan", file: "certificates/msu-naawan-employment.pdf", preview: "certificates/msu-naawan-employment.webp" },
     points: [
       "Maintained and updated the university website with WordPress and Elementor.",
       "Ran functional and regression tests before deployments.",
@@ -129,6 +131,7 @@ export const experience = [
     title: "Junior Software Developer / QA Intern",
     place: "Marawi IT Solutions (ITS Marawi)",
     dates: "Jul 2022 to Mar 2024",
+    document: { title: "Certificate of Internship, ITS Marawi", file: "certificates/its-marawi-internship.pdf", preview: "certificates/its-marawi-internship.webp" },
     points: [
       "Developed and tested web applications with React, Vue.js and JavaScript.",
       "Tested by hand and with Cypress, then logged, tracked and verified bug fixes.",
@@ -140,23 +143,36 @@ export const experience = [
 
 export const education = [
   { title: "Master of Science in Information Technology", place: "Liceo de Cagayan University", dates: "Sep 2026 to present" },
-  { title: "Bachelor of Science in Information Technology, Database Systems", place: "Mindanao State University – Main Campus", dates: "Jan 2023" },
+  { title: "Bachelor of Science in Information Technology, Database Systems", place: "Mindanao State University – Main Campus", dates: "Jan 2023",
+    document: { title: "Diploma, Mindanao State University", file: "certificates/msu-diploma.pdf", preview: "certificates/msu-diploma.webp" } },
 ];
 
-// To add a certificate: upload its image or PDF to the certificates folder, then copy a line below.
-// issuer, status (a date, for example) and file are optional, for example file: "certificates/canva.jpg"
+// To add a certificate: upload it to the certificates folder, then copy a line below.
+// Only title is needed. file is what visitors download, preview is the picture they see first,
+// verify is a link where they can check it, and courses lists the certificates inside a program.
 export const certificates = [
-  { title: "AI and Cyber Leadership Summit 2026", issuer: "University of Maryland Global Campus in Europe, online", status: "Oct 2026", file: "certificates/ai-cyber-leadership-summit-2026.jpg" },
-  { title: "Google Project Management Certificate", issuer: "Google, 7 courses", status: "Jun 2026" },
-  { title: "Google AI Essentials", issuer: "Google, 5 courses, with Credly badge", status: "Jun 2026" },
-  { title: "Maximize Productivity with AI Tools", issuer: "Google", status: "Jun 2026" },
-  { title: "Introduction to AI", issuer: "Google", status: "Jun 2026" },
-  { title: "Playwright Power Techniques", status: "Jan 2026" },
-  { title: "IEC/CEPA Production", status: "Jun 2025" },
-  { title: "Microsoft 365", status: "Nov 2024" },
-  { title: "Graphic Design", issuer: "DigitaljobsPH", status: "Dec 2023" },
-  { title: "Ranao ICT Summit", status: "May 2023" },
-  { title: "Rural Impact Sourcing", status: "2018" },
+  { title: "AI and Cyber Leadership Summit 2026", issuer: "University of Maryland Global Campus in Europe, online", status: "Oct 2026", file: "certificates/ai-cyber-leadership-summit-2026.pdf", preview: "certificates/ai-cyber-leadership-summit-2026.webp" },
+  { title: "Google Project Management Certificate", issuer: "Google on Coursera, 7 courses", status: "Jun 2026", file: "certificates/google-project-management.pdf", preview: "certificates/google-project-management.webp", verify: "https://coursera.org/verify/professional-cert/RBWYJ4IMPV0M", courses: [
+    { title: "Foundations of Project Management", status: "Jun 2025", file: "certificates/foundations-of-project-management.pdf", preview: "certificates/foundations-of-project-management.webp", verify: "https://coursera.org/verify/J0RE5Z4NCY7I" },
+    { title: "Project Initiation: Starting a Successful Project", status: "Jul 2025", file: "certificates/project-initiation.pdf", preview: "certificates/project-initiation.webp", verify: "https://coursera.org/verify/36BHUFO7MFGB" },
+    { title: "Project Planning: Putting It All Together", status: "Jul 2025", file: "certificates/project-planning.pdf", preview: "certificates/project-planning.webp", verify: "https://coursera.org/verify/10RZK02YNWV8" },
+    { title: "Project Execution: Running the Project", status: "Oct 2025", file: "certificates/project-execution.pdf", preview: "certificates/project-execution.webp", verify: "https://coursera.org/verify/W0DAIJ9X5OSV" },
+    { title: "Agile Project Management", status: "Oct 2025", file: "certificates/agile-project-management.pdf", preview: "certificates/agile-project-management.webp", verify: "https://coursera.org/verify/WRGK9UHEJJ74" },
+    { title: "Capstone: Applying Project Management in the Real World", status: "Jun 2026", file: "certificates/capstone-project-management.pdf", preview: "certificates/capstone-project-management.webp", verify: "https://coursera.org/verify/E43YA7MZNY50" },
+  ] },
+  { title: "Google AI Essentials", issuer: "Google on Coursera, 5 courses, with Credly badge", status: "Jun 2026", file: "certificates/google-ai-essentials.pdf", preview: "certificates/google-ai-essentials.webp", verify: "https://coursera.org/verify/specialization/ZHMBSB0JFOV1", courses: [
+    { title: "Introduction to AI", status: "Jun 2026", file: "certificates/introduction-to-ai.pdf", preview: "certificates/introduction-to-ai.webp", verify: "https://coursera.org/verify/S8SEYLC3UYOD" },
+    { title: "Maximize Productivity with AI Tools", status: "Jun 2026" },
+    { title: "Discover the Art of Prompting", status: "Jun 2026", file: "certificates/discover-the-art-of-prompting.pdf", preview: "certificates/discover-the-art-of-prompting.webp", verify: "https://coursera.org/verify/C005N1BFRS3N" },
+    { title: "Use AI Responsibly", status: "Jun 2026", file: "certificates/use-ai-responsibly.pdf", preview: "certificates/use-ai-responsibly.webp", verify: "https://coursera.org/verify/NFTHO8GYS6DD" },
+  ] },
+  { title: "Playwright Power Techniques: Fast and Reliable Web Testing", issuer: "Coursera", status: "Jan 2026", file: "certificates/playwright-power-techniques.pdf", preview: "certificates/playwright-power-techniques.webp", verify: "https://coursera.org/verify/AW8YK2P6XMRF" },
+  { title: "Digital Engagement Platform Training: Microsoft 365", issuer: "Infobytes Solutions", status: "Nov 2024", file: "certificates/microsoft-365.pdf", preview: "certificates/microsoft-365.webp" },
+  { title: "Training-Workshop on IEC/CEPA Production", issuer: "Mindanao State University – Naawan", status: "Jun 2024", file: "certificates/iec-cepa-production.pdf", preview: "certificates/iec-cepa-production.webp" },
+  { title: "Graphic Design with Canva", issuer: "DigitaljobsPH and DICT, 72 hours", status: "Dec 2023", file: "certificates/graphic-design-canva.pdf", preview: "certificates/graphic-design-canva.webp" },
+  { title: "1st Ranao ICT Summit", issuer: "DICT", status: "May 2023", file: "certificates/ranao-ict-summit.pdf", preview: "certificates/ranao-ict-summit.webp" },
+  { title: "College Service Awardee", issuer: "MSU College of Information and Computing Sciences", status: "Jan 2023", file: "certificates/college-service-awardee.pdf", preview: "certificates/college-service-awardee.webp" },
+  { title: "Rural Impact Sourcing Workshop Orientation", issuer: "DICT", status: "Apr 2018", file: "certificates/rural-impact-sourcing.pdf", preview: "certificates/rural-impact-sourcing.webp" },
 ];
 
 export const eligibility = [

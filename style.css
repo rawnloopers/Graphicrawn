@@ -98,6 +98,22 @@ nav .icon { display: none; }
 .links > li:hover > .icon { transform: translateX(6px); }
 .links > li:hover a { text-decoration: underline; }
 .rows img { display: block; width: 9rem; aspect-ratio: 4 / 3; border: 1px solid var(--line); object-fit: cover; }
+.thumbnail { flex: none; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.rows .document { margin-top: 0.75rem; color: var(--ink); }
+.certificate-actions { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.certificate-actions > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--navy); font: 600 1rem/1 "Hanken Grotesk", system-ui, sans-serif; text-decoration: underline 1px; text-underline-offset: 0.25em; cursor: pointer; }
+.certificate-actions > :hover { text-decoration-thickness: 2px; }
+.rows summary { width: fit-content; padding-block: 0.6rem; cursor: pointer; }
+.courses > li { padding: 0.9rem 0 0.4rem 1.1rem; border-left: 1px solid var(--line); }
+.courses h4 { font-size: 1.05rem; line-height: 1.35; }
+.rows .status { margin-bottom: 0.25rem; color: var(--navy); font-weight: 600; }
+#preview { width: min(100% - 2rem, 60rem); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 6px; background: var(--paper); color: var(--ink); }
+#preview::backdrop { background: rgb(20 22 23 / 0.75); }
+#preview > div { padding: clamp(1rem, 3vw, 1.75rem); }
+#preview h2 { font-size: 1.25rem; }
+#preview img { display: block; max-width: 100%; max-height: calc(100dvh - 16rem); margin: 1rem auto; border: 1px solid var(--line); }
+#preview .actions { margin-top: 0; }
+#preview-actions { display: contents; }
 .rows .side { color: var(--navy); font-weight: 600; white-space: nowrap; }
 .points { margin-top: 0.75rem; padding-left: 1.1rem; list-style: disc; }
 .points li { max-width: 40em; }
@@ -211,7 +227,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .rows > li { flex-wrap: wrap; gap: 0.6rem 1.25rem; padding-block: 1.4rem; }
   .rows > li > div { flex: 1 1 60%; }
   .rows .side { flex-basis: 100%; }
-  #job-list .side, #education-list .side { order: -1; }
+  #job-list .side, #education-list .side, #certificate-list .side { order: -1; }
   .rows > li > .icon ~ .side { padding-left: 3rem; }
   .skills { grid-template-columns: 1fr; gap: 1.75rem; }
   .checks { padding: 1.25rem; }

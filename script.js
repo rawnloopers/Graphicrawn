@@ -23,17 +23,16 @@ function h(tag, attributes, ...children) {
 all("[data-icon]").forEach((el) => el.prepend(icon(el.dataset.icon)));
 
 const columns = { Built: "first", Tested: "second", Designed: "third" };
-const isImage = (file) => /\.(png|jpe?g|webp)$/i.test(file);
 const points = (items) => (items ? h("ul", { class: "points" }, items.map((item) => h("li", null, item))) : null);
 
 /* One line of a list: a title, what is under it, and a short note on the right */
-const row = ({ title, sub, side, file, items, symbol }) => h("li", null,
-  file && isImage(file) ? h("a", { href: file, "aria-hidden": "true", tabindex: "-1" }, h("img", { src: file, alt: "", loading: "lazy" })) : symbol ? icon(symbol) : null,
+const row = ({ title, sub, side, items, symbol, picture, more = [] }) => h("li", null,
+  picture ?? (symbol ? icon(symbol) : null),
   h("div", null,
     h("h3", null, title),
     sub ? h("p", null, sub) : null,
     points(items),
-    file ? h("p", null, h("a", { href: file, "aria-label": `View certificate: ${title}` }, "View certificate")) : null),
+    more),
   side ? h("p", { class: "side" }, side) : null);
 
 $("lead").textContent = profile.lead;
@@ -42,13 +41,50 @@ $("projects").append(...projects.map((p) => h("li", null,
   p.image ? h("img", { src: p.image, alt: `Screenshot of ${p.title}`, loading: "lazy" }) : icon(p.icon),
   h("div", null,
     h("h3", null, p.title),
+    p.status ? h("p", { class: "status" }, p.status) : null,
     h("p", null, p.text, p.link ? [" ", h("a", { href: p.link.url }, p.link.label)] : null)),
   h("p", { class: "roles" }, p.roles.flatMap((role) => [h("span", { class: columns[role] }, role), " "])))));
 $("skill-list").append(...skills.map((s) => h("div", null, icon(s.icon), h("h3", null, s.title), h("p", null, s.text))));
-$("job-list").append(...experience.map((e) => row({ title: e.title, sub: e.place, side: e.dates, items: e.points })));
-$("education-list").append(...education.map((e) => row({ title: e.title, sub: e.place, side: e.dates })));
-$("certificate-list").append(...certificates.map((c) => row({ title: c.title, sub: c.issuer, side: c.status, file: c.file, symbol: "award" })));
-$("eligibility-list").append(...eligibility.map((c) => row({ title: c.title, sub: c.issuer, side: c.status, file: c.file, symbol: "check" })));
+
+/* Certificates: each one opens in a preview, and can be downloaded or checked with its issuer */
+const downloadLink = (c, className) => h("a", { href: c.file, download: "", class: className, "aria-label": `Download ${c.title}` }, "Download");
+function openPreview(c) {
+  $("preview-title").textContent = c.title;
+  $("preview-image").src = c.preview;
+  $("preview-image").alt = c.title;
+  $("preview-actions").replaceChildren(...[
+    c.file ? downloadLink(c, "button") : null,
+    c.verify ? h("a", { href: c.verify, class: "button plain" }, "Verify on Coursera") : null,
+  ].filter(Boolean));
+  $("preview").showModal();
+}
+const previewButton = (c, attributes, ...children) => {
+  const button = h("button", { type: "button", ...attributes }, children);
+  button.addEventListener("click", () => openPreview(c));
+  return button;
+};
+const certificateActions = (c) => (c.preview || c.file ? h("p", { class: "certificate-actions" },
+  c.preview ? previewButton(c, { "aria-label": `Preview ${c.title}` }, "Preview") : null,
+  c.file ? downloadLink(c) : null) : null);
+const certificateRow = (symbol) => (c) => row({
+  title: c.title, sub: c.issuer, side: c.status, symbol,
+  picture: c.preview ? previewButton(c, { class: "thumbnail", "aria-hidden": "true", tabindex: "-1" }, h("img", { src: c.preview, alt: "", loading: "lazy" })) : null,
+  more: [certificateActions(c), c.courses ? h("details", null,
+    h("summary", null, "Certificates for each course"),
+    h("ul", { class: "courses" }, c.courses.map((course) => h("li", null,
+      h("h4", null, course.title), h("p", null, course.status), certificateActions(course))))) : null],
+});
+const placeRow = (e) => row({
+  title: e.title, sub: e.place, side: e.dates, items: e.points,
+  more: e.document ? [h("p", { class: "document" }, e.document.title), certificateActions(e.document)] : [],
+});
+$("job-list").append(...experience.map(placeRow));
+$("education-list").append(...education.map(placeRow));
+$("certificate-list").append(...certificates.map(certificateRow("award")));
+$("eligibility-list").append(...eligibility.map(certificateRow("check")));
+$("preview-close").addEventListener("click", () => $("preview").close());
+$("preview").addEventListener("click", (event) => { if (event.target === $("preview")) $("preview").close(); });
+
 $("social").append(...profile.links.flatMap((l) => [h("a", { href: l.url }, l.label), " "]));
 
 /* Studio LandTao. TikTok's player only loads when a visitor asks for it. */
@@ -101,7 +137,7 @@ function renderCv() {
     cvPart("Summary", [h("p", null, version.summary)]),
     cvPart("Experience", experience.map((e) => cvItem({ title: e.title, side: e.dates, text: e.place, items: e.points }))),
     cvPart("Skills", [...skills.filter(fits), ...skills.filter((s) => !fits(s))].map((s) => cvItem({ title: s.title, text: s.text }))),
-    cvPart("Projects", projects.filter((p) => (role ? p.roles.includes(role) : p.roles.length)).map((p) => cvItem({ title: p.title, text: p.text }))),
+    cvPart("Projects", projects.filter((p) => (role ? p.roles.includes(role) : p.roles.length)).map((p) => cvItem({ title: p.status ? `${p.title} (${p.status.toLowerCase()})` : p.title, text: p.text }))),
     cvPart("Education", education.map((e) => cvItem({ title: e.title, side: e.dates, text: e.place }))),
     cvPart("Certificates, training and eligibility", [...certificates, ...eligibility].map((c) => cvItem({ title: [c.title, c.issuer].filter(Boolean).join(", "), side: c.status }))),
   ].filter(Boolean));
