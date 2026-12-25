@@ -166,7 +166,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 /* Printing always gives a light page, and only the CV when the CV is open */
 @media print {
-  @page { size: A4; margin: 15mm; }
+  @page { size: A4; margin: 13mm 15mm; }
   :root { color-scheme: light !important; }
   body { font-size: 10.5pt; }
   .bar, .cv-tools, footer { display: none; }
@@ -174,5 +174,5 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .sheet h2 { font-size: 24pt; }
   .sheet section { margin-top: 0.8rem; padding-top: 0.6rem; }
   .sheet h3 { break-after: avoid; }
-  .cv-item + .cv-item { margin-top: 0.45rem; }
+  .cv-item + .cv-item { margin-top: 0.35rem; }
 }
