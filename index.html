@@ -13,24 +13,33 @@
 <body>
 <a class="skip" href="#work">Skip to work</a>
 
-<header class="hero">
-  <nav class="wrap" aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#home">Rawnn Heyloopers</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
     <button id="theme" type="button">Dark mode</button>
-  </nav>
+  </div>
+</header>
 
+<main>
+<div id="home" class="page">
+<section class="hero" aria-label="Introduction">
   <div class="wrap">
     <h1>Rawnn Rushday Heyloopers</h1>
 
     <div class="intro">
       <div>
         <p id="lead" class="lead">I build web systems, test them until they hold up, and design how they look and work.</p>
-        <p>I’m an IT professional who has worked as a QA tester, web administrator and graphic designer. I design as Graphicrawn.</p>
+        <p id="about"></p>
         <p class="actions">
           <a id="email" class="button" href="mailto:rawnrusdee11@gmail.com">Email me</a>
-          <a class="button plain" href="https://github.com/rawnloopers">See my GitHub</a>
+          <a class="button plain" href="#cv">Get my CV</a>
         </p>
       </div>
 
@@ -42,101 +51,110 @@
       </section>
     </div>
   </div>
-</header>
+</section>
 
-<main>
-  <section id="work" class="wrap split">
-    <h2>Work</h2>
-    <ul class="projects">
-      <li>
-        <div>
-          <h3>TIMO</h3>
-          <p>A web-based information management system for the MSU-Marawi Faculty Union. I contributed to the system architecture, the testing and the interface.</p>
-        </div>
-        <p class="roles"><span>Built</span> <span>Tested</span> <span>Designed</span></p>
-      </li>
-      <li>
-        <div>
-          <h3>Ranao HRS</h3>
-          <p>A human resource system by ITS Marawi. I developed core modules, debugged them and automated their tests.</p>
-        </div>
-        <p class="roles"><span>Built</span> <span>Tested</span></p>
-      </li>
-      <li>
-        <div>
-          <h3>MSU Naawan website</h3>
-          <p>A user experience revamp of the university’s website, with support on the frontend development.</p>
-        </div>
-        <p class="roles"><span>Built</span> <span class="third">Designed</span></p>
-      </li>
-      <li>
-        <div>
-          <h3>Eseqr</h3>
-          <p>An academic platform focused on secure student data and engagement tools. I worked on it as a developer.</p>
-        </div>
-        <p class="roles"><span>Built</span></p>
-      </li>
-      <li>
-        <div>
-          <h3>Playwright practice</h3>
-          <p>End-to-end browser tests in TypeScript, set up to run on GitHub Actions. <a href="https://github.com/rawnloopers/PlawrightTest">Read the tests on GitHub</a></p>
-        </div>
-        <p class="roles"><span class="second">Tested</span></p>
-      </li>
-      <li>
-        <div>
-          <h3>Graphicrawn</h3>
-          <p>Branding, logos and promotional graphics for local businesses and clients. <a href="https://www.instagram.com/graphicrawn">See the designs on Instagram</a></p>
-        </div>
-        <p class="roles"><span class="third">Designed</span></p>
-      </li>
+  <section class="wrap split band">
+    <h2>Look around</h2>
+    <ul class="rows">
+      <li><div><h3><a href="#work">Work</a></h3><p>Projects I built, tested and designed, and the skills behind them.</p></div></li>
+      <li><div><h3><a href="#experience">Experience</a></h3><p>Where I have worked and studied.</p></div></li>
+      <li><div><h3><a href="#certificates">Certificates</a></h3><p>Training, eligibility and scholarship.</p></div></li>
+      <li><div><h3><a href="#cv">CV</a></h3><p>Choose the kind of role and save it as a PDF.</p></div></li>
+      <li><div><h3><a href="#contact">Contact</a></h3><p>Email me, or ask a question about my work.</p></div></li>
     </ul>
   </section>
+</div>
 
-  <section id="skills">
+<div id="work" class="page" hidden>
+  <div class="wrap title"><h1>Work</h1></div>
+  <section class="wrap split band">
+    <h2>Projects</h2>
+    <ul id="projects" class="rows projects"></ul>
+  </section>
+  <section class="tinted band">
     <div class="wrap split">
       <h2>Skills</h2>
-      <div class="skills">
-        <div>
-          <h3>Building</h3>
-          <p>JavaScript and TypeScript, React, Vue, HTML and CSS on the frontend. PHP and Node.js on the backend.</p>
-        </div>
-        <div>
-          <h3>Testing</h3>
-          <p>Manual and automated testing of web applications with Cypress, Selenium and Playwright, plus the debugging that follows.</p>
-        </div>
-        <div>
-          <h3>Designing</h3>
-          <p>Interfaces in Figma. Branding, logos and promotional material in Canva and Photoshop.</p>
-        </div>
-        <div>
-          <h3>Leading</h3>
-          <p>Familiar with Agile and Scrum. I’m pursuing an MMITM degree to move into project leadership.</p>
-        </div>
-        <div class="certs">
-          <h3>Certifications</h3>
-          <ul>
-            <li>Google Project Management Certificate, in progress</li>
-            <li>DigitaljobsPH Training Program, Graphic Design with Canva</li>
-          </ul>
-        </div>
+      <div id="skill-list" class="skills"></div>
+    </div>
+  </section>
+</div>
+
+<div id="experience" class="page" hidden>
+  <div class="wrap title"><h1>Experience</h1></div>
+  <section class="wrap split band">
+    <h2>Jobs</h2>
+    <ul id="job-list" class="rows"></ul>
+  </section>
+  <section class="tinted band">
+    <div class="wrap split">
+      <h2>Education</h2>
+      <ul id="education-list" class="rows"></ul>
+    </div>
+  </section>
+</div>
+
+<div id="certificates" class="page" hidden>
+  <div class="wrap title"><h1>Certificates</h1></div>
+  <section class="wrap split band">
+    <h2>Certificates and training</h2>
+    <ul id="certificate-list" class="rows"></ul>
+  </section>
+  <section class="tinted band">
+    <div class="wrap split">
+      <h2>Eligibility and scholarship</h2>
+      <ul id="eligibility-list" class="rows"></ul>
+    </div>
+  </section>
+</div>
+
+<div id="cv" class="page" hidden>
+  <div class="cv-tools">
+    <div class="wrap">
+      <h1>CV</h1>
+      <p>Choose the kind of role, then save it as a PDF.</p>
+      <div class="actions">
+        <div id="versions" class="versions" role="group" aria-label="Kind of role"></div>
+        <button id="print" class="button" type="button">Save as PDF</button>
+      </div>
+      <p class="note">In the print window, choose “Save as PDF” as the printer.</p>
+    </div>
+  </div>
+  <article id="sheet" class="sheet"></article>
+</div>
+
+<div id="contact" class="page" hidden>
+  <div class="wrap title"><h1>Contact</h1></div>
+  <section class="wrap split band">
+    <h2>Email me</h2>
+    <p><a class="address" href="mailto:rawnrusdee11@gmail.com">rawnrusdee11@gmail.com</a></p>
+  </section>
+  <section class="tinted band">
+    <div class="wrap split">
+      <h2>Ask about my work</h2>
+      <div>
+        <form id="ask-form">
+          <label for="question">Your question</label>
+          <div class="field">
+            <input id="question" type="text" maxlength="300" autocomplete="off" required>
+            <button class="button" type="submit">Ask</button>
+          </div>
+        </form>
+        <ul id="suggestions" class="suggestions" aria-label="Example questions"></ul>
+        <div id="answer" role="status"></div>
+        <p id="ask-note" class="note"></p>
       </div>
     </div>
   </section>
+</div>
 </main>
 
-<footer id="contact">
+<footer>
   <div class="wrap">
-    <h2>Have something to build, test or design?</h2>
-    <p><a class="address" href="mailto:rawnrusdee11@gmail.com">rawnrusdee11@gmail.com</a></p>
-    <p class="social">
-      <a href="https://github.com/rawnloopers">GitHub</a>
-      <a href="https://www.linkedin.com/in/ron-rhasdy-a-ilupa-4a3938270">LinkedIn</a>
-      <a href="https://www.instagram.com/graphicrawn">Instagram</a>
-    </p>
+    <a href="mailto:rawnrusdee11@gmail.com">rawnrusdee11@gmail.com</a>
+    <p id="social" class="social"></p>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>

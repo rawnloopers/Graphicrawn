@@ -1,7 +1,156 @@
+import {
+  profile, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
+} from "./content.js";
+import { lookUp } from "./lookup.js";
+
 const root = document.documentElement;
 const $ = (id) => document.getElementById(id);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const isVisible = (el) => el.getClientRects().length > 0 && !el.closest(".skip");
+
+/* Small helper that builds elements. Text is always added as text, never as HTML. */
+function h(tag, attributes, ...children) {
+  const el = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes || {})) {
+    if (value != null) el.setAttribute(name, value);
+  }
+  el.append(...children.flat().filter((child) => child != null));
+  return el;
+}
+
+/* Page content */
+const columns = { Built: "first", Tested: "second", Designed: "third" };
+const isImage = (file) => /\.(png|jpe?g|webp)$/i.test(file);
+const points = (items) => (items ? h("ul", { class: "points" }, items.map((item) => h("li", null, item))) : null);
+
+/* One line of a list: a title, what is under it, and a short note on the right */
+const row = ({ title, sub, side, file, items }) => h("li", null,
+  file && isImage(file) ? h("img", { src: file, alt: "", loading: "lazy" }) : null,
+  h("div", null,
+    h("h3", null, title),
+    h("p", null, sub),
+    points(items),
+    file ? h("p", null, h("a", { href: file, "aria-label": `View certificate: ${title}` }, "View certificate")) : null),
+  side ? h("p", { class: "side" }, side) : null);
+
+$("lead").textContent = profile.lead;
+$("about").textContent = profile.about;
+$("projects").append(...projects.map((p) => h("li", null,
+  h("div", null,
+    h("h3", null, p.title),
+    h("p", null, p.text, p.link ? [" ", h("a", { href: p.link.url }, p.link.label)] : null)),
+  h("p", { class: "roles" }, p.roles.flatMap((role) => [h("span", { class: columns[role] }, role), " "])))));
+$("skill-list").append(...skills.map((s) => h("div", null, h("h3", null, s.title), h("p", null, s.text))));
+$("job-list").append(...experience.map((e) => row({ title: e.title, sub: e.place, side: e.dates, items: e.points })));
+$("education-list").append(...education.map((e) => row({ title: e.title, sub: e.place, side: e.dates })));
+$("certificate-list").append(...certificates.map((c) => row({ title: c.title, sub: c.issuer, side: c.status, file: c.file })));
+$("eligibility-list").append(...eligibility.map((c) => row({ title: c.title, sub: c.issuer, side: c.status, file: c.file })));
+$("social").append(...profile.links.flatMap((l) => [h("a", { href: l.url }, l.label), " "]));
+
+/* CV */
+let version = cvVersions[0];
+
+const cvPart = (title, items) => (items.length ? h("section", null, h("h3", null, title), items) : null);
+const cvItem = ({ title, side, text, items }) => h("div", { class: "cv-item" },
+  h("h4", null, title), side ? h("p", { class: "side" }, side) : null, text ? h("p", null, text) : null, points(items));
+
+function renderCv() {
+  const { role } = version;
+  const fits = (skill) => !role || skill.role === role;
+  $("sheet").replaceChildren(...[
+    h("header", null,
+      h("h2", null, profile.cvName),
+      h("p", { class: "cv-title" }, version.title),
+      h("p", { class: "cv-contact" },
+        h("a", { href: `mailto:${profile.email}` }, profile.email),
+        profile.links.filter((l) => l.label !== "Instagram")
+          .flatMap((l) => [" ", h("a", { href: l.url }, l.url.replace(/^https:\/\/(www\.)?/, ""))]))),
+    cvPart("Summary", [h("p", null, version.summary)]),
+    cvPart("Experience", experience.map((e) => cvItem({ title: e.title, side: e.dates, text: e.place, items: e.points }))),
+    cvPart("Skills", [...skills.filter(fits), ...skills.filter((s) => !fits(s))].map((s) => cvItem({ title: s.title, text: s.text }))),
+    cvPart("Projects", projects.filter((p) => !role || p.roles.includes(role)).map((p) => cvItem({ title: p.title, text: p.text }))),
+    cvPart("Education", education.map((e) => cvItem({ title: e.title, side: e.dates, text: e.place }))),
+    cvPart("Certificates and eligibility", [...certificates, ...eligibility].map((c) => cvItem({ title: `${c.title}, ${c.issuer}`, side: c.status }))),
+  ].filter(Boolean));
+  for (const button of $("versions").children) button.setAttribute("aria-pressed", String(button.textContent === version.label));
+}
+
+$("versions").append(...cvVersions.map((v) => {
+  const button = h("button", { type: "button" }, v.label);
+  button.addEventListener("click", () => { version = v; renderCv(); });
+  return button;
+}));
+renderCv();
+
+const siteTitle = document.title;
+let pageTitle = siteTitle;
+$("print").addEventListener("click", () => window.print());
+// Browsers use the page title as the name of the saved PDF.
+addEventListener("beforeprint", () => {
+  if (!$("cv").hidden) document.title = `${profile.cvName} CV${version.role ? ` - ${version.label}` : ""}`;
+});
+addEventListener("afterprint", () => { document.title = pageTitle; });
+
+/* Pages. Each one has its own address, such as #work. */
+const pages = all(".page");
+function showPage() {
+  const name = location.hash.slice(1);
+  const page = pages.find((p) => p.id === name) || $("home");
+  const changed = page.hidden;
+  pages.forEach((p) => { p.hidden = p !== page; });
+  all("nav a").forEach((a) => {
+    if (a.getAttribute("href") === `#${page.id}`) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  pageTitle = page.id === "home" ? siteTitle : `${page.querySelector("h1").textContent} | ${profile.name}`;
+  document.title = pageTitle;
+  if (changed) scrollTo({ top: 0, behavior: "instant" });
+}
+
+/* Assistant */
+const examples = ["What has Rawnn tested?", "Does Rawnn know React?", "Where has Rawnn worked?"];
+$("ask-note").textContent = assistantUrl
+  ? "Answers are written by AI from the facts on this site, and can be wrong. Please don’t share private details."
+  : "Answers are looked up from the facts on this site.";
+
+async function askAi(question) {
+  const response = await fetch(assistantUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question }),
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!response.ok) throw new Error(`Assistant answered ${response.status}`);
+  const { answer } = await response.json();
+  if (!answer) throw new Error("Assistant sent no answer");
+  return answer;
+}
+
+let latest = 0;
+async function ask(question) {
+  const turn = ++latest;
+  const reply = h("p", null, assistantUrl ? "Writing an answer…" : lookUp(question));
+  $("answer").replaceChildren(h("h3", null, question), reply);
+  if (!assistantUrl) return;
+  let answer;
+  try {
+    answer = await askAi(question);
+  } catch {
+    answer = `The AI is not available right now, so this was looked up on this site instead. ${lookUp(question)}`;
+  }
+  if (turn === latest) reply.textContent = answer;
+}
+
+$("ask-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const question = $("question").value.trim();
+  if (question) ask(question);
+});
+$("suggestions").append(...examples.map((example) => {
+  const button = h("button", { type: "button" }, example);
+  button.addEventListener("click", () => { $("question").value = example; ask(example); });
+  return h("li", null, button);
+}));
 
 /* Theme */
 const isDark = () =>
@@ -57,7 +206,7 @@ const checks = [
   },
   {
     name: "Buttons are big enough to tap",
-    find: () => all("button, .button, nav a, .social a").filter(isVisible),
+    find: () => all("button, input, .button, nav a, .social a").filter(isVisible),
     fails: (el) => {
       const box = el.getBoundingClientRect();
       return box.width < 24 || box.height < 24;
@@ -70,7 +219,7 @@ const checks = [
   },
   {
     name: "Nothing runs off the screen",
-    find: () => all("h1, h2, h3, p, .button, .roles, .checks").filter(isVisible),
+    find: () => all("h1, h2, h3, p, .button, .roles, .checks, .side, input").filter(isVisible),
     fails: (el) => el.getBoundingClientRect().right > root.clientWidth + 1,
   },
 ];
@@ -140,6 +289,8 @@ addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", refresh);
 new MutationObserver(refresh).observe(root, { attributeFilter: ["data-theme"] });
 
+addEventListener("hashchange", () => { showPage(); runChecks(); });
 $("bug").hidden = false;
 labelTheme();
-document.fonts.ready.then(() => Promise.allSettled(document.getAnimations().map((a) => a.finished))).then(runChecks);
+showPage();
+document.fonts.ready.then(runChecks);
