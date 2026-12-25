@@ -133,7 +133,7 @@ export const experience = [
     dates: "Jul 2022 to May 2024",
     document: { title: "Certificate of Internship, ITS Marawi", file: "certificates/its-marawi-internship.pdf", preview: "certificates/its-marawi-internship.webp" },
     points: [
-      "Started with on-the-job training in July 2022, then an internship from March 2023.",
+      "Started with on-the-job training in July 2022, then became a junior developer in March 2023.",
       "Developed and tested web applications with React, Vue.js and JavaScript.",
       "Tested by hand and with Cypress, then logged, tracked and verified bug fixes.",
       "Worked in Agile teams with daily stand-ups and sprint planning.",
