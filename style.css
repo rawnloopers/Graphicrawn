@@ -2,14 +2,15 @@
 
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#ffffff, #0b1530);
-  --ink: light-dark(#16181d, #eef1f8);
-  --quiet: light-dark(#5b606b, #a9b2c8);
-  --line: light-dark(#e2e4e9, #26345c);
+  --kinabalu: #5f6368; /* stand-in for the Isuzu paint "Kinabalu Gray": no published screen value found */
+  --tint: light-dark(#eeeff0, #2d3034); /* the same grey, thinned */
+  --paper: light-dark(#ffffff, #222427);
+  --ink: light-dark(#1b1d20, #f2f3f4);
+  --quiet: light-dark(#5f6368, #b4b8bd);
+  --line: light-dark(#d5d7d9, #44484d);
   --navy: light-dark(#14285a, #b9c8f5); /* the accent, lightened at night so that it still reads */
-  --on-navy: light-dark(#ffffff, #0b1530);
-  --band: light-dark(#14285a, #14234d);
-  --fail: light-dark(#b3122a, #ff9aa6);
+  --on-navy: light-dark(#ffffff, #14285a);
+  --band: #14285a;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -37,7 +38,7 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
 .button.plain:hover { background: var(--navy); color: var(--on-navy); }
 
 /* Hero */
-.hero { padding-bottom: clamp(4rem, 9vw, 8rem); }
+.hero { padding-bottom: clamp(3.5rem, 7vw, 6rem); background: var(--tint); }
 nav { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 2rem); padding-block: 1rem; }
 nav a, #theme { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 500 1rem/1 "Hanken Grotesk", system-ui, sans-serif; text-decoration: none; }
 nav a:hover, #theme:hover { color: var(--navy); text-decoration: underline; }
@@ -49,26 +50,27 @@ h1 { padding-block: clamp(3.5rem, 9vw, 8rem) clamp(2.5rem, 5vw, 4.5rem); color: 
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 
 /* Self-test panel */
+.checks { padding: 1.75rem; border-radius: 6px; background: var(--kinabalu); color: #fff; }
 .checks h2 { font-size: 1.25rem; letter-spacing: -0.01em; }
-#summary { margin-block: 0.25rem 1rem; }
+.checks #summary { margin-block: 0.25rem 1rem; color: inherit; }
 #results:empty { display: none; }
-#results li { border-top: 1px solid var(--line); }
+#results li { border-top: 1px solid #868a8f; }
 #results button { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; width: 100%; min-height: 46px; padding: 0.4rem 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.3; text-align: left; cursor: pointer; }
-#results button:hover, #results button[aria-pressed="true"] { color: var(--navy); text-decoration: underline; text-underline-offset: 0.25em; }
-#results b { color: var(--navy); font-weight: 600; }
-#results .failed b { color: var(--fail); }
-.checks .button { margin-top: 1rem; }
+#results button:hover, #results button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 0.25em; }
+#results b { font-weight: 600; }
+#results .failed b { padding: 0.15rem 0.5rem; border-radius: 4px; background: #fff; color: #b3122a; }
+.checks .button { margin-top: 1rem; border-color: #fff; background: #fff; color: #14285a; }
+.checks .button:hover { background: transparent; color: #fff; }
 
 /* Outlines drawn on whatever a check looked at */
 .marked { outline: 2px solid var(--navy) !important; outline-offset: 3px; box-shadow: 0 0 0 7px var(--paper); }
 
 /* The bugs a visitor can plant */
-[data-bug="contrast"] #lead { color: light-dark(#c3c6cd, #3b4a75); }
+[data-bug="contrast"] #lead { color: light-dark(#c2c5c8, #4b5056); }
 [data-bug="target"] #theme { min-height: 0; height: 12px; font-size: 7px; }
 
 /* Work */
 #work, #skills { padding-block: clamp(3.5rem, 7vw, 6rem); }
-#work { border-top: 1px solid var(--line); }
 .projects li { display: grid; grid-template-columns: 1fr 17rem; gap: 1rem 3rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
 .projects li:first-child { padding-top: 0.35rem; border-top: 0; }
 .projects h3 { margin-bottom: 0.35rem; }
@@ -78,8 +80,7 @@ h1 { padding-block: clamp(3.5rem, 9vw, 8rem) clamp(2.5rem, 5vw, 4.5rem); color: 
 .roles .third { grid-column: 3; }
 
 /* Skills */
-#skills .wrap { padding-top: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--line); }
-#skills { padding-top: 0; }
+#skills { background: var(--tint); }
 .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; padding-top: 0.35rem; }
 .skills h3 { margin-bottom: 0.35rem; }
 .skills p, .skills li { max-width: 30em; color: var(--quiet); }
@@ -99,6 +100,7 @@ footer a { color: inherit; }
   .roles { display: flex; gap: 1.25rem; }
 }
 @media (max-width: 520px) {
+  .checks { padding: 1.25rem; }
   .skills { grid-template-columns: 1fr; gap: 1.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
