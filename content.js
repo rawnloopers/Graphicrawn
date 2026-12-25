@@ -142,12 +142,19 @@ export const education = [
 ];
 
 // To add a certificate: upload its image or PDF to the certificates folder, then copy a line below.
-// file is optional, for example file: "certificates/canva.jpg"
+// issuer, status (a date, for example) and file are optional, for example file: "certificates/canva.jpg"
 export const certificates = [
-  { title: "Google Project Management Certificate", issuer: "Google", status: "In progress" },
-  { title: "Google AI Essentials", issuer: "Google" },
-  { title: "Playwright with TypeScript", issuer: "all 6 training modules completed" },
-  { title: "Graphic Design with Canva", issuer: "DigitaljobsPH Training Program" },
+  { title: "AI and Cyber Leadership Summit 2026", issuer: "University of Maryland Global Campus in Europe, online", status: "Oct 2026", file: "certificates/ai-cyber-leadership-summit-2026.jpg" },
+  { title: "Google Project Management Certificate", issuer: "Google, 7 courses", status: "Jun 2026" },
+  { title: "Google AI Essentials", issuer: "Google, 5 courses, with Credly badge", status: "Jun 2026" },
+  { title: "Maximize Productivity with AI Tools", issuer: "Google", status: "Jun 2026" },
+  { title: "Introduction to AI", issuer: "Google", status: "Jun 2026" },
+  { title: "Playwright Power Techniques", status: "Jan 2026" },
+  { title: "IEC/CEPA Production", status: "Jun 2025" },
+  { title: "Microsoft 365", status: "Nov 2024" },
+  { title: "Graphic Design", issuer: "DigitaljobsPH", status: "Dec 2023" },
+  { title: "Ranao ICT Summit", status: "May 2023" },
+  { title: "Rural Impact Sourcing", status: "2018" },
 ];
 
 export const eligibility = [

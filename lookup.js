@@ -13,7 +13,7 @@ const common = new Set("a about an and any are as at be by can com did do does f
 const topics = [
   { match: /\b(contact|email|e-mail|hire|touch|reach|message|available|linkedin|github|instagram)\b/, answer: () => `Email ${profile.email}. You can also find ${profile.firstName} on ${list(profile.links.map((l) => l.label))}, linked at the bottom of this page.` },
   { match: /\b(cv|resume|résumé)\b/, answer: () => "Open CV in the menu. You can choose a general, developer, QA tester or designer version and save it as a PDF." },
-  { match: /\b(certificates?|certifications?|certified|eligibility|civil service|scholar|scholarship)\b/, answer: () => [...certificates, ...eligibility].map((c) => `${c.title}, ${c.issuer}${c.status ? ` (${c.status.toLowerCase()})` : ""}`).join("\n") },
+  { match: /\b(certificates?|certifications?|certified|eligibility|civil service|scholar|scholarship)\b/, answer: () => [...certificates, ...eligibility].map((c) => `${[c.title, c.issuer].filter(Boolean).join(", ")}${c.status ? ` (${c.status})` : ""}`).join("\n") },
   { match: /\b(study|studying|degree|education|school|university degree|master'?s?|bachelor'?s?|msit|bsit|graduated?)\b/, answer: () => education.map((e) => `${e.title}, ${e.place}${e.dates ? `, ${e.dates}` : ""}`).join("\n") },
   { match: /\b(agile|scrum|lead|leader|leadership|project manag\w*)\b/, answer: () => skillText("Managing projects") },
 ];

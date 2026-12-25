@@ -28,10 +28,10 @@ const points = (items) => (items ? h("ul", { class: "points" }, items.map((item)
 
 /* One line of a list: a title, what is under it, and a short note on the right */
 const row = ({ title, sub, side, file, items, symbol }) => h("li", null,
-  file && isImage(file) ? h("img", { src: file, alt: "", loading: "lazy" }) : symbol ? icon(symbol) : null,
+  file && isImage(file) ? h("a", { href: file, "aria-hidden": "true", tabindex: "-1" }, h("img", { src: file, alt: "", loading: "lazy" })) : symbol ? icon(symbol) : null,
   h("div", null,
     h("h3", null, title),
-    h("p", null, sub),
+    sub ? h("p", null, sub) : null,
     points(items),
     file ? h("p", null, h("a", { href: file, "aria-label": `View certificate: ${title}` }, "View certificate")) : null),
   side ? h("p", { class: "side" }, side) : null);
@@ -99,7 +99,7 @@ function renderCv() {
     cvPart("Skills", [...skills.filter(fits), ...skills.filter((s) => !fits(s))].map((s) => cvItem({ title: s.title, text: s.text }))),
     cvPart("Projects", projects.filter((p) => (role ? p.roles.includes(role) : p.roles.length)).map((p) => cvItem({ title: p.title, text: p.text }))),
     cvPart("Education", education.map((e) => cvItem({ title: e.title, side: e.dates, text: e.place }))),
-    cvPart("Certificates and eligibility", [...certificates, ...eligibility].map((c) => cvItem({ title: `${c.title}, ${c.issuer}`, side: c.status }))),
+    cvPart("Certificates, training and eligibility", [...certificates, ...eligibility].map((c) => cvItem({ title: [c.title, c.issuer].filter(Boolean).join(", "), side: c.status }))),
   ].filter(Boolean));
   for (const button of $("versions").children) button.setAttribute("aria-pressed", String(button.textContent === version.label));
 }
