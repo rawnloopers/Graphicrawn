@@ -44,7 +44,7 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
 [hidden] { display: none !important; }
 .bar { background: var(--tint); }
 .hero { background: var(--tint); overflow: clip; }
-.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2.5rem; padding-block: 1rem; }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(0.75rem, 2.5vw, 2.5rem); padding-block: 1rem; }
 nav { display: flex; flex-wrap: wrap; gap: 0 clamp(0.9rem, 2.5vw, 1.75rem); }
 .brand, nav a, #theme { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 500 1rem/1 "Hanken Grotesk", system-ui, sans-serif; text-decoration: none; }
 .brand { color: var(--navy); font-weight: 600; }
@@ -195,7 +195,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .projects > li > .roles { grid-column: 2; }
   .roles { display: flex; gap: 1.25rem; }
 }
-@media (max-width: 640px) {
+@media screen and (max-width: 739px) {
   .wrap, .sheet { width: calc(100% - 2.5rem); }
   .bar .wrap { padding-block: 0.4rem; }
   body { padding-bottom: 4.25rem; }
