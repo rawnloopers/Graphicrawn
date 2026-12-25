@@ -1,202 +1,145 @@
-// script.js
-class Portfolio {
-  constructor(data) {
-    this.data = data;
-  }
+const root = document.documentElement;
+const $ = (id) => document.getElementById(id);
+const all = (selector) => [...document.querySelectorAll(selector)];
+const isVisible = (el) => el.getClientRects().length > 0 && !el.closest(".skip");
 
-  renderHeader() {
-    document.getElementById("name").textContent = this.data.name;
-    document.getElementById("tagline").textContent = this.data.tagline;
-  }
+/* Theme */
+const isDark = () =>
+  root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+const labelTheme = () => { $("theme").textContent = isDark() ? "Light mode" : "Dark mode"; };
 
-  renderAbout() {
-    document.getElementById("about").textContent = this.data.about;
-  }
-
-  renderSkills() {
-    const skillsEl = document.getElementById("skills");
-    skillsEl.innerHTML = ''; // Clear existing skills to prevent duplicates on re-render
-    this.data.skills.forEach(skill => {
-      const div = document.createElement("div");
-      div.className = "card skill-card"; // Added 'skill-card' class for specific styling
-      div.tabIndex = 0; // Make card focusable for keyboard navigation
-
-      // Create and append the icon if iconClass is provided
-      if (skill.iconClass) {
-        const icon = document.createElement("i");
-        icon.className = skill.iconClass + " skill-icon";
-        div.appendChild(icon);
-      }
-
-      // Create and append the skill name
-      const nameP = document.createElement("p");
-      nameP.className = "skill-name"; // Class for skill name
-      nameP.textContent = skill.name;
-      div.appendChild(nameP);
-
-      // Create and append the description if it exists
-      if (skill.description) {
-        const descP = document.createElement("p");
-        descP.className = "skill-description"; // Class for skill description
-        descP.textContent = skill.description;
-        div.appendChild(descP);
-      }
-
-      skillsEl.appendChild(div);
-    });
-  }
-
-  renderProjects() {
-    const projEl = document.getElementById("projects");
-    projEl.innerHTML = ''; // Clear existing projects
-    this.data.projects.forEach(project => {
-      const a = document.createElement("a"); // Using 'a' for clickable cards
-      a.href = project.link || "#"; // Add project link
-      a.target = "_blank"; // Open links in a new tab
-      a.className = "card";
-
-      // Apply specific classes for bento box sizing based on 'span' property
-      if (project.span) {
-        if (project.span.includes('w-2')) {
-          a.classList.add("card-w-2");
-        }
-        if (project.span.includes('h-2')) {
-          a.classList.add("card-h-2");
-        }
-      }
-
-      // Add a project-specific class for more granular CSS control (optional)
-      const slug = project.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-      a.classList.add(`project-${slug}`);
-
-      a.innerHTML = `<h3>${project.title}</h3><p>${project.description}</p>`;
-      projEl.appendChild(a);
-    });
-  }
-
-
-  renderCertifications() {
-    const certsEl = document.getElementById("certifications");
-    certsEl.innerHTML = ''; // Clear existing certifications
-    this.data.certifications.forEach(cert => {
-      const li = document.createElement("li");
-      li.textContent = cert;
-      certsEl.appendChild(li);
-    });
-  }
-
-  renderFooter() {
-    const contactEl = document.getElementById("contact");
-    if (contactEl) {
-      contactEl.innerHTML = `
-        Email: <a href="mailto:${this.data.contact.email}">${this.data.contact.email}</a> |
-        GitHub: <a href="${this.data.contact.github}" target="_blank">${this.data.contact.github.split('/').pop()}</a> |
-        IG: <a href="${this.data.contact.instagram}" target="_blank">${this.data.contact.instagram.split('/').pop()}</a> |
-        LinkedIn: <a href="${this.data.contact.linkedin}" target="_blank">${this.data.contact.linkedin.split('/').pop()}</a>
-      `;
-    }
-  }
-
-  renderAll() {
-    this.renderHeader();
-    this.renderAbout();
-    this.renderSkills();
-    this.renderProjects();
-    this.renderCertifications();
-    this.renderFooter();
-  }
-}
-
-class Theme {
-  static updateButton(isDarkMode) {
-    const toggleText = document.querySelector(".toggle-text");
-    const toggleIcon = document.querySelector(".toggle-icon-mobile i");
-
-    if (isDarkMode) {
-      if (toggleText) toggleText.textContent = "☀️ Light Mode";
-      if (toggleIcon) {
-        toggleIcon.classList.remove("fa-moon");
-        toggleIcon.classList.add("fa-sun");
-      }
-    } else { // Light Mode
-      if (toggleText) toggleText.textContent = "🌙 Dark Mode";
-      if (toggleIcon) {
-        toggleIcon.classList.remove("fa-sun");
-        toggleIcon.classList.add("fa-moon");
-      }
-    }
-  }
-
-  static toggle() {
-    document.body.classList.toggle("dark");
-    // Pass the *new* state to updateButton
-    Theme.updateButton(document.body.classList.contains("dark"));
-  }
-}
-
-const rawnnPortfolio = new Portfolio({
-  name: "Rawnn Rushday Heyloopers",
-  tagline: "IT Professional • Designer @ Graphicrawn",
-  about: "I’m an IT Professional with experience as a QA Tester, Web Administrator, and Graphic Designer (Graphicrawn) with expertise in UX/UI, QA automation, debugging, and full-stack development. I’ve built and tested academic systems like TIMO and Ranao HRS, and I’m pursuing an MMITM degree to transition into project leadership roles.",
-  // Updated skills data structure: Removed 'span' for uniform size
-  skills: [
-    { name: "JavaScript / TypeScript", iconClass: "fa-brands fa-js", description: "Proficient in modern JavaScript, including ES6+ features, and TypeScript for robust applications." },
-    { name: "React / Vue", iconClass: "fa-brands fa-react", description: "Experience building dynamic user interfaces with React and Vue.js frameworks." },
-    { name: "QA Testing", iconClass: "fa-solid fa-bug", description: "Skilled in manual and automated quality assurance testing (e.g., Cypress, Selenium) for web applications." },
-    { name: "Full-stack Development", iconClass: "fa-solid fa-code", description: "Capable of developing both frontend (HTML, CSS, JS) and backend (PHP, Node.js) components of web applications." },
-    { name: "UX/UI Design (Figma)", iconClass: "fa-brands fa-figma", description: "Designing intuitive and user-friendly interfaces with a strong focus on user experience principles using Figma." },
-    { name: "Graphic Design", iconClass: "fa-solid fa-paint-brush", description: "Creative graphic design for branding, logos, and promotional materials using tools like Canva and Photoshop." },
-    { name: "Project Management", iconClass: "fa-solid fa-diagram-project", description: "Familiar with Agile and Scrum methodologies for efficient project planning and execution." }
-  ],
-  projects: [
-    {
-      title: "TIMO System",
-      description: "Full-stack Developer and QA/UX Designer for TIMO, a web-based information management system for MSU-Marawi Faculty Union. Contributed to system architecture, testing, and user-centered interface.",
-      link: "https://example.com/timo",
-      span: "w-2" // Example project spanning 2 columns
-    },
-    {
-      title: "MSU Naawan Website",
-      description: "Revamped university website UX and supported frontend development.",
-      link: "https://example.com/msu-naawan"
-    },
-    {
-      title: "Eseqr",
-      description: "Developer for an academic platform focused on secure student data and engagement tools.",
-      link: "https://example.com/eseqr"
-    },
-    {
-      title: "Ranao HRS",
-      description: "Developer and QA Automation Tester for the Ranao Human Resource System by ITS Marawi. Handled core module development, debugging, and testing.",
-      link: "https://example.com/ranao-hrs",
-      span: "w-2" // Example project spanning 2 columns
-    },
-    {
-      title: "Graphicrawn",
-      description: "Branding, logo design, and promotional graphics for local businesses and clients.",
-      link: "https://instagram.com/graphicrawn",
-      span: "w-2" // Example project spanning 2 columns
-    }
-  ],
-  certifications: [
-    "Google Project Management Certificate (In Progress)",
-    "DigitaljobsPH Training Program - Graphic Design with Canva",
-  ],
-  contact: {
-    email: "rawnrusdee11@gmail.com",
-    github: "https://github.com/rawnloopers",
-    instagram: "https://www.instagram.com/graphicrawn",
-    linkedin: "https://www.linkedin.com/in/ron-rhasdy-a-ilupa-4a3938270"
-  }
+$("theme").addEventListener("click", () => {
+  root.dataset.theme = isDark() ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-  rawnnPortfolio.renderAll();
-
-  const toggleBtn = document.querySelector(".toggle-btn");
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', Theme.toggle);
-    // Initialize button state based on the *initial* body class.
-    Theme.updateButton(document.body.classList.contains("dark"));
+/* Self-test: each check returns the elements it looked at and the ones that failed. */
+const luminance = (rgb) => {
+  const [r, g, b] = rgb.map((v) => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const parse = (color) => color.match(/[\d.]+/g).map(Number);
+const background = (el) => {
+  for (let node = el; node; node = node.parentElement) {
+    const color = parse(getComputedStyle(node).backgroundColor);
+    if (color.length === 3 || color[3] > 0) return color.slice(0, 3);
   }
+  return [255, 255, 255];
+};
+const contrast = (el) => {
+  const pair = [luminance(parse(getComputedStyle(el).color).slice(0, 3)), luminance(background(el))];
+  return (Math.max(...pair) + 0.05) / (Math.min(...pair) + 0.05);
+};
+const neededContrast = (el) => {
+  const style = getComputedStyle(el);
+  const size = parseFloat(style.fontSize);
+  return size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700) ? 3 : 4.5;
+};
+const hasOwnText = (el) => [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.data.trim());
+
+const checks = [
+  {
+    name: "Links have a destination",
+    find: () => all("a").filter(isVisible),
+    fails: (el) => {
+      const href = el.getAttribute("href") || "#";
+      if (href.startsWith("#")) return href === "#" || !$(href.slice(1));
+      return href.includes("example.com");
+    },
+  },
+  {
+    name: "Text stands out from its background",
+    find: () => all("body *:not(script)").filter((el) => isVisible(el) && hasOwnText(el)),
+    fails: (el) => contrast(el) < neededContrast(el),
+  },
+  {
+    name: "Buttons are big enough to tap",
+    find: () => all("button, .button, nav a, .social a").filter(isVisible),
+    fails: (el) => {
+      const box = el.getBoundingClientRect();
+      return box.width < 24 || box.height < 24;
+    },
+  },
+  {
+    name: "Headings go in order",
+    find: () => all("h1, h2, h3, h4, h5, h6").filter(isVisible),
+    fails: (el, i, list) => Number(el.tagName[1]) > (i ? Number(list[i - 1].tagName[1]) : 0) + 1,
+  },
+  {
+    name: "Nothing runs off the screen",
+    find: () => all("h1 span, h2, h3, p, .button, .roles, .checks").filter(isVisible),
+    fails: (el) => el.getBoundingClientRect().right > root.clientWidth + 1,
+  },
+];
+
+let shown = null;
+
+function runChecks() {
+  all(".marked").forEach((el) => el.classList.remove("marked"));
+  const rows = checks.map((check) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.append(check.name, document.createElement("b"));
+    const item = document.createElement("li");
+    item.append(button);
+    return { check, item, button };
+  });
+  // Put the rows in first, so that the page also tests its own test panel.
+  $("results").replaceChildren(...rows.map((row) => row.item));
+
+  let failedChecks = 0;
+  for (const row of rows) {
+    const found = row.check.find();
+    const failed = found.filter(row.check.fails);
+    if (failed.length) failedChecks += 1;
+    row.item.className = failed.length ? "failed" : "";
+    row.button.lastChild.textContent = failed.length ? `${failed.length} of ${found.length} failed` : `${found.length} passed`;
+    row.targets = failed.length ? failed : found;
+    row.button.setAttribute("aria-pressed", "false");
+    row.button.addEventListener("click", () => show(shown === row ? null : row, rows));
+  }
+  shown = null;
+  $("summary").textContent = failedChecks
+    ? "A check caught the bug. Select it to see where."
+    : "These checks just ran in your browser. Select one to see what it looked at.";
+}
+
+function show(row, rows) {
+  shown = row;
+  all(".marked").forEach((el) => el.classList.remove("marked"));
+  rows.forEach((r) => r.button.setAttribute("aria-pressed", String(r === row)));
+  if (!row) return;
+  row.targets.forEach((el) => el.classList.add("marked"));
+  if (row.item.className === "failed") row.targets[0].scrollIntoView({ block: "center" });
+}
+
+/* Bugs a visitor can plant, one after another */
+const bugs = ["contrast", "link", "target"];
+const email = $("email").getAttribute("href");
+let planted = 0;
+
+$("bug").addEventListener("click", () => {
+  if (root.dataset.bug) {
+    delete root.dataset.bug;
+  } else {
+    root.dataset.bug = bugs[planted % bugs.length];
+    planted += 1;
+  }
+  $("email").setAttribute("href", root.dataset.bug === "link" ? "#" : email);
+  $("bug").textContent = root.dataset.bug ? "Fix the bug" : "Plant a bug";
+  runChecks();
 });
+
+/* Run now, and again whenever the answer could change */
+const refresh = () => { labelTheme(); runChecks(); };
+let resizing;
+addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(refresh, 200); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", refresh);
+new MutationObserver(refresh).observe(root, { attributeFilter: ["data-theme"] });
+
+$("bug").hidden = false;
+labelTheme();
+document.fonts.ready.then(() => Promise.allSettled(document.getAnimations().map((a) => a.finished))).then(runChecks);

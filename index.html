@@ -1,48 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Rawnn Rushday | Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rawnn Rushday Heyloopers | Portfolio</title>
+  <meta name="description" content="Portfolio of Rawnn Rushday Heyloopers, an IT professional who builds, tests and designs web systems.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%237F7E73'/%3E%3Cpath d='M9 25V7h8a6 6 0 0 1 1 11.9L24 25h-5l-5-6v6z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || document.documentElement.dataset.theme || ""; } catch {}</script>
 </head>
 <body>
+<a class="skip" href="#work">Skip to work</a>
 
-<button class="toggle-btn">
-    <span class="toggle-text">🌙 Dark Mode</span>
-    <span class="toggle-icon-mobile"><i class="fas fa-moon"></i></span>
-</button>
+<header class="hero">
+  <nav class="wrap" aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <button id="theme" type="button">Dark mode</button>
+  </nav>
 
-<header>
-  <h1 id="name"></h1>
-  <p id="tagline"></p>
+  <div class="wrap">
+    <h1 aria-label="Rawnn Rushday Heyloopers">
+      <span aria-hidden="true">Rawnn</span>
+      <span aria-hidden="true">Rushday</span>
+      <span aria-hidden="true">Heyloopers</span>
+    </h1>
+
+    <div class="intro">
+      <div>
+        <p id="lead" class="lead">I build web systems, test them until they hold up, and design how they look and work.</p>
+        <p>I’m an IT professional who has worked as a QA tester, web administrator and graphic designer. I design as Graphicrawn.</p>
+        <p class="actions">
+          <a id="email" class="button" href="mailto:rawnrusdee11@gmail.com">Email me</a>
+          <a class="button plain" href="https://github.com/rawnloopers">See my GitHub</a>
+        </p>
+      </div>
+
+      <section class="checks" aria-labelledby="checks-title">
+        <h2 id="checks-title">This page tests itself</h2>
+        <p id="summary" role="status">The checks need JavaScript to run.</p>
+        <ul id="results"></ul>
+        <button id="bug" class="button" type="button" hidden>Plant a bug</button>
+      </section>
+    </div>
+  </div>
 </header>
 
-<div class="container">
-  <section>
-    <h2>About</h2>
-    <p id="about"></p>
+<main>
+  <section id="work" class="wrap">
+    <h2>Work</h2>
+    <ul class="projects">
+      <li>
+        <div>
+          <h3>TIMO</h3>
+          <p>A web-based information management system for the MSU-Marawi Faculty Union. I contributed to the system architecture, the testing and the interface.</p>
+        </div>
+        <p class="roles"><span>Built</span> <span>Tested</span> <span>Designed</span></p>
+      </li>
+      <li>
+        <div>
+          <h3>Ranao HRS</h3>
+          <p>A human resource system by ITS Marawi. I developed core modules, debugged them and automated their tests.</p>
+        </div>
+        <p class="roles"><span>Built</span> <span>Tested</span></p>
+      </li>
+      <li>
+        <div>
+          <h3>MSU Naawan website</h3>
+          <p>A user experience revamp of the university’s website, with support on the frontend development.</p>
+        </div>
+        <p class="roles"><span>Built</span> <span class="third">Designed</span></p>
+      </li>
+      <li>
+        <div>
+          <h3>Eseqr</h3>
+          <p>An academic platform focused on secure student data and engagement tools. I worked on it as a developer.</p>
+        </div>
+        <p class="roles"><span>Built</span></p>
+      </li>
+      <li>
+        <div>
+          <h3>Playwright practice</h3>
+          <p>End-to-end browser tests in TypeScript, set up to run on GitHub Actions. <a href="https://github.com/rawnloopers/PlawrightTest">Read the tests on GitHub</a></p>
+        </div>
+        <p class="roles"><span class="second">Tested</span></p>
+      </li>
+      <li>
+        <div>
+          <h3>Graphicrawn</h3>
+          <p>Branding, logos and promotional graphics for local businesses and clients. <a href="https://www.instagram.com/graphicrawn">See the designs on Instagram</a></p>
+        </div>
+        <p class="roles"><span class="third">Designed</span></p>
+      </li>
+    </ul>
   </section>
 
-  <section>
-    <h2>Skills</h2>
-    <div class="grid" id="skills"></div>
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Building</h3>
+          <p>JavaScript and TypeScript, React, Vue, HTML and CSS on the frontend. PHP and Node.js on the backend.</p>
+        </div>
+        <div>
+          <h3>Testing</h3>
+          <p>Manual and automated testing of web applications with Cypress, Selenium and Playwright, plus the debugging that follows.</p>
+        </div>
+        <div>
+          <h3>Designing</h3>
+          <p>Interfaces in Figma. Branding, logos and promotional material in Canva and Photoshop.</p>
+        </div>
+        <div>
+          <h3>Leading</h3>
+          <p>Familiar with Agile and Scrum. I’m pursuing an MMITM degree to move into project leadership.</p>
+        </div>
+      </div>
+      <h3>Certifications</h3>
+      <ul class="certs">
+        <li>Google Project Management Certificate, in progress</li>
+        <li>DigitaljobsPH Training Program, Graphic Design with Canva</li>
+      </ul>
+    </div>
   </section>
+</main>
 
-  <section>
-    <h2>Projects</h2>
-    <div class="grid" id="projects"></div>
-  </section>
-
-  <section>
-    <h2>Certifications</h2>
-    <ul id="certifications"></ul>
-  </section>
-</div>
-
-<footer>
-  <p id="contact"></p>
+<footer id="contact">
+  <div class="wrap">
+    <h2>Have something to build, test or design?</h2>
+    <p><a class="address" href="mailto:rawnrusdee11@gmail.com">rawnrusdee11@gmail.com</a></p>
+    <p class="social">
+      <a href="https://github.com/rawnloopers">GitHub</a>
+      <a href="https://www.linkedin.com/in/ron-rhasdy-a-ilupa-4a3938270">LinkedIn</a>
+      <a href="https://www.instagram.com/graphicrawn">Instagram</a>
+    </p>
+  </div>
 </footer>
 
 <script src="script.js"></script>
