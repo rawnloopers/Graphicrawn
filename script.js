@@ -73,9 +73,9 @@ $("videos-button").addEventListener("click", () => {
   const player = h("script", { src: "https://www.tiktok.com/embed.js" });
   player.addEventListener("load", () => { $("videos-note").textContent = "A featured video, then the latest ones from TikTok. If they don’t show up here, open TikTok instead."; });
   player.addEventListener("error", () => {
-    $("videos").replaceChildren();
+    $("videos").lastElementChild.remove();
     $("videos-button").hidden = false;
-    $("videos-note").textContent = "TikTok’s player could not load here. Try again, or open TikTok instead.";
+    $("videos-note").textContent = "Some videos could not load here. Try again, or open TikTok instead.";
   });
   document.body.append(player);
 });
