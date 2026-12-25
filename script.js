@@ -70,7 +70,7 @@ const checks = [
   },
   {
     name: "Nothing runs off the screen",
-    find: () => all("h1 span, h2, h3, p, .button, .roles, .checks").filter(isVisible),
+    find: () => all("h1, h2, h3, p, .button, .roles, .checks").filter(isVisible),
     fails: (el) => el.getBoundingClientRect().right > root.clientWidth + 1,
   },
 ];
