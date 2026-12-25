@@ -17,13 +17,13 @@
   <div class="wrap">
     <a class="brand" href="#home">Rawnn Heyloopers</a>
     <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#certificates">Certificates</a>
-      <a href="#cv">CV</a>
-      <a href="#contact">Contact</a>
+      <a href="#work" data-icon="layout-grid">Work</a>
+      <a href="#experience" data-icon="briefcase">Experience</a>
+      <a href="#certificates" data-icon="award">Certificates</a>
+      <a href="#cv" data-icon="file-text">CV</a>
+      <a href="#contact" data-icon="mail">Contact</a>
     </nav>
-    <button id="theme" type="button">Dark mode</button>
+    <button id="theme" type="button" aria-label="Dark mode"></button>
   </div>
 </header>
 
@@ -34,33 +34,44 @@
     <h1>Rawnn Rushday Heyloopers</h1>
 
     <div class="intro">
-      <div>
-        <p id="lead" class="lead">I build web systems, test them until they hold up, and design how they look and work.</p>
-        <p id="about"></p>
-        <p class="actions">
-          <a id="email" class="button" href="mailto:rawnrusdee11@gmail.com">Email me</a>
-          <a class="button plain" href="#cv">Get my CV</a>
-        </p>
-      </div>
-
-      <section class="checks" aria-labelledby="checks-title">
-        <h2 id="checks-title">This page tests itself</h2>
-        <p id="summary" role="status">The checks need JavaScript to run.</p>
-        <ul id="results"></ul>
-        <button id="bug" class="button" type="button" hidden>Plant a bug</button>
-      </section>
+      <p id="lead" class="lead">I build web systems, test them until they hold up, and design how they look and work.</p>
+      <p id="about"></p>
+      <p class="actions">
+        <a id="email" class="button" data-icon="mail" href="mailto:rawnrusdee11@gmail.com">Email me</a>
+        <a class="button plain" data-icon="file-text" href="#cv">Get my CV</a>
+      </p>
     </div>
   </div>
+
+  <!-- Mount Kinabalu -->
+  <svg class="mountain" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="far" d="M0 268 90 240 190 256 300 206 390 226 500 178 600 210 720 160 850 206 960 172 1080 218 1190 188 1300 232 1440 206V360H0Z"/>
+    <g class="peak">
+      <path class="rock" d="M0 316 160 278 300 230 420 170 476 136 498 98 512 122 526 82 541 118 562 108 590 126 622 94 640 72 664 106 692 94 716 112 742 62 768 34 802 84 822 98 850 74 870 96 906 118 960 156 1060 204 1180 246 1320 280 1440 300V360H0Z"/>
+      <path class="lit" d="M768 34 802 84 822 98 806 150 832 226 784 168 790 112ZM526 82 541 118 562 108 552 160 572 210 536 168ZM640 72 664 106 692 94 676 146 700 214 656 158ZM850 74 870 96 906 118 960 156 1060 204 936 184 884 146ZM498 98 512 122 508 158 496 134Z"/>
+    </g>
+    <path class="mist" d="M-200 262C40 222 180 282 420 250S820 222 1040 258 1420 236 1660 262V290C1400 276 1240 300 1020 284S640 276 420 288 0 282-200 290Z"/>
+    <path class="near" d="M0 312C160 282 300 318 480 306S780 274 960 300 1260 322 1440 288V360H0Z"/>
+  </svg>
 </section>
 
   <section class="wrap split band">
+    <h2 id="checks-title">This page tests itself</h2>
+    <div class="checks" role="group" aria-labelledby="checks-title">
+      <p id="summary" role="status">The checks need JavaScript to run.</p>
+      <ul id="results"></ul>
+      <button id="bug" class="button" type="button" hidden>Plant a bug</button>
+    </div>
+  </section>
+
+  <section class="wrap split band">
     <h2>Look around</h2>
-    <ul class="rows">
-      <li><div><h3><a href="#work">Work</a></h3><p>Projects I built, tested and designed, and the skills behind them.</p></div></li>
-      <li><div><h3><a href="#experience">Experience</a></h3><p>Where I have worked and studied.</p></div></li>
-      <li><div><h3><a href="#certificates">Certificates</a></h3><p>Training, eligibility and scholarship.</p></div></li>
-      <li><div><h3><a href="#cv">CV</a></h3><p>Choose the kind of role and save it as a PDF.</p></div></li>
-      <li><div><h3><a href="#contact">Contact</a></h3><p>Email me, or ask a question about my work.</p></div></li>
+    <ul class="rows links">
+      <li data-icon="layout-grid"><div><h3><a href="#work">Work</a></h3><p>Projects I built, tested and designed, and the skills behind them.</p></div></li>
+      <li data-icon="briefcase"><div><h3><a href="#experience">Experience</a></h3><p>Where I have worked and studied.</p></div></li>
+      <li data-icon="award"><div><h3><a href="#certificates">Certificates</a></h3><p>Training, eligibility and scholarship.</p></div></li>
+      <li data-icon="file-text"><div><h3><a href="#cv">CV</a></h3><p>Choose the kind of role and save it as a PDF.</p></div></li>
+      <li data-icon="mail"><div><h3><a href="#contact">Contact</a></h3><p>Email me, or ask a question about my work.</p></div></li>
     </ul>
   </section>
 </div>
@@ -114,7 +125,7 @@
       <p>Choose the kind of role, then save it as a PDF.</p>
       <div class="actions">
         <div id="versions" class="versions" role="group" aria-label="Kind of role"></div>
-        <button id="print" class="button" type="button">Save as PDF</button>
+        <button id="print" class="button" data-icon="download" type="button">Save as PDF</button>
       </div>
       <p class="note">In the print window, choose “Save as PDF” as the printer.</p>
     </div>

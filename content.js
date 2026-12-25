@@ -16,51 +16,61 @@ export const profile = {
   ],
 };
 
+// icon is a name from icons.js. To show a screenshot in its place, add image: "images/your-file.jpg".
 // roles can be "Built", "Tested" and "Designed". They also decide which CV versions show the project.
 export const projects = [
   {
     title: "AMIGO AI",
+    icon: "landmark",
     text: "An AI-powered municipal ordinance and public service information assistant for Naawan, Misamis Oriental.",
     roles: ["Built"],
   },
   {
     title: "TIMO",
+    icon: "users",
     text: "A web-based information management system for the MSU-Marawi Faculty Union. I contributed to the system architecture, the testing and the interface.",
     roles: ["Built", "Tested", "Designed"],
   },
   {
     title: "Ranao HRS",
+    icon: "building-2",
     text: "A human resource system by ITS Marawi. I developed core modules, debugged them and automated their tests.",
     roles: ["Built", "Tested"],
   },
   {
     title: "MSU Naawan website",
+    icon: "globe",
     text: "The university’s website, on WordPress and Elementor. I updated it, tested it before deployments and helped improve its user experience.",
     roles: ["Built", "Tested", "Designed"],
   },
   {
     title: "Local RAG and NLP system",
+    icon: "search-check",
     text: "Question answering that is grounded in documents and cites the ordinances it draws on.",
     roles: ["Built"],
   },
   {
     title: "AI agents",
+    icon: "bot",
     text: "Multi-agent workflows, explored and implemented with CrewAI.",
     roles: ["Built"],
   },
   {
     title: "Eseqr",
+    icon: "graduation-cap",
     text: "An academic platform focused on secure student data and engagement tools. I worked on it as a developer.",
     roles: ["Built"],
   },
   {
     title: "Playwright practice",
+    icon: "flask-conical",
     text: "End-to-end browser tests in TypeScript, set up to run on GitHub Actions.",
     roles: ["Tested"],
     link: { label: "Read the tests on GitHub", url: "https://github.com/rawnloopers/PlawrightTest" },
   },
   {
     title: "Graphicrawn",
+    icon: "palette",
     text: "Branding, logos and promotional graphics for local businesses and clients.",
     roles: ["Designed"],
     link: { label: "See the designs on Instagram", url: "https://www.instagram.com/graphicrawn" },
@@ -68,12 +78,12 @@ export const projects = [
 ];
 
 export const skills = [
-  { title: "Testing", role: "Tested", text: "Test planning, test case design, defect reporting, and functional, regression and usability testing. Automation with Cypress, Selenium and Playwright." },
-  { title: "Building", role: "Built", text: "HTML, CSS, JavaScript, TypeScript, React and Vue. Python, PHP and Node.js. SQL and database management. Git." },
-  { title: "Artificial intelligence", role: "Built", text: "Retrieval-augmented generation (RAG), natural language processing (NLP), CrewAI, Ollama and running language models locally." },
-  { title: "Designing", role: "Designed", text: "Wireframes and interfaces in Figma and Adobe XD. Branding, logos and promotional material in Canva and Photoshop." },
-  { title: "Web and IT support", role: "Supported", text: "WordPress, Elementor, website maintenance, troubleshooting, user support, networking fundamentals, Microsoft Office and Google Workspace." },
-  { title: "Managing projects", text: "Project planning, requirements analysis, the software development lifecycle, Agile and Scrum." },
+  { title: "Testing", icon: "flask-conical", role: "Tested", text: "Test planning, test case design, defect reporting, and functional, regression and usability testing. Automation with Cypress, Selenium and Playwright." },
+  { title: "Building", icon: "code", role: "Built", text: "HTML, CSS, JavaScript, TypeScript, React and Vue. Python, PHP and Node.js. SQL and database management. Git." },
+  { title: "Artificial intelligence", icon: "brain-circuit", role: "Built", text: "Retrieval-augmented generation (RAG), natural language processing (NLP), CrewAI, Ollama and running language models locally." },
+  { title: "Designing", icon: "pen-tool", role: "Designed", text: "Wireframes and interfaces in Figma and Adobe XD. Branding, logos and promotional material in Canva and Photoshop." },
+  { title: "Web and IT support", icon: "monitor-cog", role: "Supported", text: "WordPress, Elementor, website maintenance, troubleshooting, user support, networking fundamentals, Microsoft Office and Google Workspace." },
+  { title: "Managing projects", icon: "list-checks", text: "Project planning, requirements analysis, the software development lifecycle, Agile and Scrum." },
 ];
 
 export const experience = [

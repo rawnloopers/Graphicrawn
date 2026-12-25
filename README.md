@@ -3,6 +3,7 @@
 The portfolio of Rawnn Rushday Heyloopers. It is a plain HTML, CSS and JavaScript site with no build step.
 
 - **Change what it says:** edit [`content.js`](content.js). The page, the CV and the assistant all read from it. The email address and the page headings are in `index.html`.
+- **Add a project screenshot:** upload it to an `images` folder, then add `image: "images/your-file.jpg"` to the project in `content.js`. It replaces the icon.
 - **Add a certificate:** upload its image or PDF to [`certificates`](certificates), then add a line to `certificates` in `content.js`.
 - **Make a CV:** open CV in the menu, choose a version and save it as a PDF. The versions are `cvVersions` in `content.js`.
 - **Keep in mind:** this repository is public. The CV leaves out a phone number, address and references on purpose.

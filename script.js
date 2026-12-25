@@ -1,6 +1,7 @@
 import {
   profile, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
 } from "./content.js";
+import { icon } from "./icons.js";
 import { lookUp } from "./lookup.js";
 
 const root = document.documentElement;
@@ -19,13 +20,15 @@ function h(tag, attributes, ...children) {
 }
 
 /* Page content */
+all("[data-icon]").forEach((el) => el.prepend(icon(el.dataset.icon)));
+
 const columns = { Built: "first", Tested: "second", Designed: "third" };
 const isImage = (file) => /\.(png|jpe?g|webp)$/i.test(file);
 const points = (items) => (items ? h("ul", { class: "points" }, items.map((item) => h("li", null, item))) : null);
 
 /* One line of a list: a title, what is under it, and a short note on the right */
-const row = ({ title, sub, side, file, items }) => h("li", null,
-  file && isImage(file) ? h("img", { src: file, alt: "", loading: "lazy" }) : null,
+const row = ({ title, sub, side, file, items, symbol }) => h("li", null,
+  file && isImage(file) ? h("img", { src: file, alt: "", loading: "lazy" }) : symbol ? icon(symbol) : null,
   h("div", null,
     h("h3", null, title),
     h("p", null, sub),
@@ -36,15 +39,16 @@ const row = ({ title, sub, side, file, items }) => h("li", null,
 $("lead").textContent = profile.lead;
 $("about").textContent = profile.about;
 $("projects").append(...projects.map((p) => h("li", null,
+  p.image ? h("img", { src: p.image, alt: `Screenshot of ${p.title}`, loading: "lazy" }) : icon(p.icon),
   h("div", null,
     h("h3", null, p.title),
     h("p", null, p.text, p.link ? [" ", h("a", { href: p.link.url }, p.link.label)] : null)),
   h("p", { class: "roles" }, p.roles.flatMap((role) => [h("span", { class: columns[role] }, role), " "])))));
-$("skill-list").append(...skills.map((s) => h("div", null, h("h3", null, s.title), h("p", null, s.text))));
+$("skill-list").append(...skills.map((s) => h("div", null, icon(s.icon), h("h3", null, s.title), h("p", null, s.text))));
 $("job-list").append(...experience.map((e) => row({ title: e.title, sub: e.place, side: e.dates, items: e.points })));
 $("education-list").append(...education.map((e) => row({ title: e.title, sub: e.place, side: e.dates })));
-$("certificate-list").append(...certificates.map((c) => row({ title: c.title, sub: c.issuer, side: c.status, file: c.file })));
-$("eligibility-list").append(...eligibility.map((c) => row({ title: c.title, sub: c.issuer, side: c.status, file: c.file })));
+$("certificate-list").append(...certificates.map((c) => row({ title: c.title, sub: c.issuer, side: c.status, file: c.file, symbol: "award" })));
+$("eligibility-list").append(...eligibility.map((c) => row({ title: c.title, sub: c.issuer, side: c.status, file: c.file, symbol: "check" })));
 $("social").append(...profile.links.flatMap((l) => [h("a", { href: l.url }, l.label), " "]));
 
 /* CV */
@@ -155,7 +159,10 @@ $("suggestions").append(...examples.map((example) => {
 /* Theme */
 const isDark = () =>
   root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-const labelTheme = () => { $("theme").textContent = isDark() ? "Light mode" : "Dark mode"; };
+const labelTheme = () => {
+  $("theme").setAttribute("aria-label", isDark() ? "Light mode" : "Dark mode");
+  $("theme").replaceChildren(icon(isDark() ? "sun" : "moon"));
+};
 
 $("theme").addEventListener("click", () => {
   root.dataset.theme = isDark() ? "light" : "dark";
@@ -245,7 +252,9 @@ function runChecks() {
     const failed = found.filter(row.check.fails);
     if (failed.length) failedChecks += 1;
     row.item.className = failed.length ? "failed" : "";
-    row.button.lastChild.textContent = failed.length ? `${failed.length} of ${found.length} failed` : `${found.length} passed`;
+    row.button.lastChild.append(...(failed.length
+      ? [`${failed.length} of ${found.length} failed`]
+      : [icon("check"), `${found.length} passed`]));
     row.targets = failed.length ? failed : found;
     row.button.setAttribute("aria-pressed", "false");
     row.button.addEventListener("click", () => show(shown === row ? null : row, rows));
@@ -289,7 +298,16 @@ addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", refresh);
 new MutationObserver(refresh).observe(root, { attributeFilter: ["data-theme"] });
 
-addEventListener("hashchange", () => { showPage(); runChecks(); });
+// Pages fade into each other where the browser supports it.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+addEventListener("hashchange", async () => {
+  if (document.startViewTransition && !calm.matches) {
+    await document.startViewTransition(showPage).updateCallbackDone;
+  } else {
+    showPage();
+  }
+  runChecks();
+});
 $("bug").hidden = false;
 labelTheme();
 showPage();
