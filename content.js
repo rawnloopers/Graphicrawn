@@ -130,9 +130,10 @@ export const experience = [
   {
     title: "Junior Software Developer / QA Intern",
     place: "Marawi IT Solutions (ITS Marawi)",
-    dates: "Jul 2022 to Mar 2024",
+    dates: "Jul 2022 to May 2024",
     document: { title: "Certificate of Internship, ITS Marawi", file: "certificates/its-marawi-internship.pdf", preview: "certificates/its-marawi-internship.webp" },
     points: [
+      "Started with on-the-job training in July 2022, then an internship from March 2023.",
       "Developed and tested web applications with React, Vue.js and JavaScript.",
       "Tested by hand and with Cypress, then logged, tracked and verified bug fixes.",
       "Worked in Agile teams with daily stand-ups and sprint planning.",
