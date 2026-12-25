@@ -227,7 +227,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .rows > li { flex-wrap: wrap; gap: 0.6rem 1.25rem; padding-block: 1.4rem; }
   .rows > li > div { flex: 1 1 60%; }
   .rows .side { flex-basis: 100%; }
-  #job-list .side, #education-list .side, #certificate-list .side { order: -1; }
+  #job-list .side, #education-list .side, #certificate-list .side, #paper-list .side { order: -1; }
   .rows > li > .icon ~ .side { padding-left: 3rem; }
   .skills { grid-template-columns: 1fr; gap: 1.75rem; }
   .checks { padding: 1.25rem; }

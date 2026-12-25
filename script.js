@@ -81,6 +81,8 @@ const placeRow = (e) => row({
 $("job-list").append(...experience.map(placeRow));
 $("education-list").append(...education.map(placeRow));
 $("certificate-list").append(...certificates.map(certificateRow("award")));
+const papers = [...experience, ...education].filter((e) => e.document);
+$("paper-list").append(...papers.map((e) => certificateRow("file-text")({ ...e.document, issuer: e.title, status: e.dates })));
 $("eligibility-list").append(...eligibility.map(certificateRow("check")));
 $("preview-close").addEventListener("click", () => $("preview").close());
 $("preview").addEventListener("click", (event) => { if (event.target === $("preview")) $("preview").close(); });
@@ -377,3 +379,24 @@ $("bug").hidden = false;
 labelTheme();
 showPage();
 document.fonts.ready.then(runChecks);
+
+/* Browsers keep a copy of this site for a while. If a newer version is online, load it. */
+const files = [location.pathname, "style.css", "script.js", "content.js", "lookup.js", "icons.js"];
+const read = (cache) => Promise.all(files.map(async (file) => {
+  const response = await fetch(file, { cache });
+  if (!response.ok) throw new Error(`${file} answered ${response.status}`);
+  return response.text();
+}));
+const loaded = read("force-cache");
+async function update() {
+  try {
+    const [before, now] = [await loaded, await read("no-cache")];
+    const busy = $("preview").open || $("question").value || $("answer").childElementCount;
+    const justUpdated = Date.now() - Number(sessionStorage.getItem("updated")) < 60000;
+    if (busy || justUpdated || now.every((text, i) => text === before[i])) return;
+    sessionStorage.setItem("updated", Date.now());
+    location.reload();
+  } catch { /* Offline, or the browser blocks storage: keep showing this version. */ }
+}
+update();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
