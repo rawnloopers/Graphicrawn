@@ -22,6 +22,8 @@ export const studio = {
   text: "Studio LandTao shares quiet stories, simple trips, and the beauty found in everyday places. It is where I publish my drone and travel videos.",
   tiktok: "studiolandtao",
   facebook: "",
+  // Videos to feature: the long number at the end of a TikTok video link.
+  videos: ["7711015196763983111"],
 };
 
 // icon is a name from icons.js. To show a screenshot in its place, add image: "images/your-file.jpg".

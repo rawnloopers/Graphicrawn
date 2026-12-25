@@ -62,12 +62,16 @@ if (studio.facebook) {
 }
 $("videos-button").addEventListener("click", () => {
   $("videos-button").hidden = true;
-  $("videos-note").textContent = "Loading the latest videos from TikTok…";
-  $("videos").replaceChildren(h("blockquote", {
+  $("videos-note").textContent = "Loading the videos from TikTok…";
+  const featured = studio.videos.map((id, i) => h("iframe", {
+    src: `https://www.tiktok.com/player/v1/${id}?rel=0&description=1`,
+    title: `Studio LandTao video ${i + 1} on TikTok`, allow: "fullscreen", allowfullscreen: "",
+  }));
+  $("videos").replaceChildren(...featured, h("blockquote", {
     class: "tiktok-embed", cite: tiktok, "data-unique-id": studio.tiktok, "data-embed-type": "creator",
   }, h("section")));
   const player = h("script", { src: "https://www.tiktok.com/embed.js" });
-  player.addEventListener("load", () => { $("videos-note").textContent = "The latest videos from TikTok. If they don’t show up here, open TikTok instead."; });
+  player.addEventListener("load", () => { $("videos-note").textContent = "A featured video, then the latest ones from TikTok. If they don’t show up here, open TikTok instead."; });
   player.addEventListener("error", () => {
     $("videos").replaceChildren();
     $("videos-button").hidden = false;

@@ -110,6 +110,7 @@ nav .icon { display: none; }
 .studio-title .lead { margin-top: 0.5rem; font-size: 1.25rem; }
 #studio-text, #videos-note { max-width: 38em; }
 .cover { display: block; width: 100%; height: auto; margin-top: 1.75rem; border-radius: 6px; }
+#videos iframe[src*="/player/"] { display: block; width: 100%; max-width: 22rem; aspect-ratio: 9 / 16; margin-top: 1.75rem; border: 0; border-radius: 6px; background: #000; }
 #videos .tiktok-embed { max-width: 720px; min-width: 288px; margin: 1.75rem 0 0; }
 
 /* Self-test panel */
