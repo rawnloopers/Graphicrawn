@@ -88,7 +88,7 @@ function renderCv() {
   const fits = (skill) => !role || skill.role === role;
   $("sheet").replaceChildren(...[
     h("header", null,
-      h("h2", null, profile.cvName),
+      h("h2", null, profile.name),
       h("p", { class: "cv-title" }, version.title),
       h("p", { class: "cv-contact" },
         h("a", { href: `mailto:${profile.email}` }, profile.email),
@@ -116,7 +116,7 @@ let pageTitle = siteTitle;
 $("print").addEventListener("click", () => window.print());
 // Browsers use the page title as the name of the saved PDF.
 addEventListener("beforeprint", () => {
-  if (!$("cv").hidden) document.title = `${profile.cvName} CV${version.role ? ` - ${version.label}` : ""}`;
+  if (!$("cv").hidden) document.title = `${profile.name} CV${version.role ? ` - ${version.label}` : ""}`;
 });
 addEventListener("afterprint", () => { document.title = pageTitle; });
 
@@ -137,7 +137,7 @@ function showPage() {
 }
 
 /* Assistant */
-const examples = ["What has Rawnn tested?", "Does Rawnn know React?", "Where has Rawnn worked?"];
+const examples = ["What has Ron tested?", "Does Ron know React?", "Where has Ron worked?"];
 $("ask-note").textContent = assistantUrl
   ? "Answers are written by AI from the facts on this site, and can be wrong. Please don’t share private details."
   : "Answers are looked up from the facts on this site.";

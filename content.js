@@ -2,9 +2,8 @@
 // Change it here once and all three update.
 
 export const profile = {
-  name: "Rawnn Rushday Heyloopers",
-  firstName: "Rawnn",
-  cvName: "Ron Rhasdy A. Ilupa", // the name printed on the CV
+  name: "Ron Rhasdy A. Ilupa",
+  firstName: "Ron",
   title: "IT professional",
   lead: "I build web systems, test them until they hold up, and design how they look and work.",
   about: "I’m an IT professional with experience in software testing, web administration and software development. I also design as Graphicrawn.",

@@ -1,6 +1,6 @@
 # Portfolio
 
-The portfolio of Rawnn Rushday Heyloopers. It is a plain HTML, CSS and JavaScript site with no build step.
+The portfolio of Ron Rhasdy A. Ilupa. It is a plain HTML, CSS and JavaScript site with no build step.
 
 - **Change what it says:** edit [`content.js`](content.js). The page, the CV and the assistant all read from it. The email address and the page headings are in `index.html`.
 - **Add a project screenshot:** upload it to an `images` folder, then add `image: "images/your-file.jpg"` to the project in `content.js`. It replaces the icon.

@@ -5,9 +5,7 @@ const MODEL = "@cf/ibm-granite/granite-4.0-h-micro";
 const ALLOWED_ORIGINS = ["https://rawnloopers.github.io"];
 const MAX_QUESTION = 300;
 
-// The CV name is left out so that answers use the name on the site.
-const { cvName, ...person } = profile;
-const facts = JSON.stringify({ profile: person, studio, projects, skills, certificates, eligibility, experience, education });
+const facts = JSON.stringify({ profile, studio, projects, skills, certificates, eligibility, experience, education });
 const instructions = `You answer visitors' questions on the portfolio website of ${profile.name}.
 Use only the facts below. They are written by ${profile.firstName} in the first person; refer to ${profile.firstName} by name, never as "he" or "she".
 If the facts do not answer the question, say that the site doesn't say and suggest emailing ${profile.email}. Never guess dates, employers, prices, availability or opinions.

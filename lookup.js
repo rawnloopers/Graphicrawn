@@ -7,7 +7,7 @@ const list = (items) => new Intl.ListFormat("en").format(items);
 const byRole = (role) => list(projects.filter((p) => p.roles.includes(role)).map((p) => p.title));
 const skillText = (title) => skills.find((s) => s.title === title)?.text ?? "";
 
-const common = new Set("a about an and any are as at be by can com did do does for from get has have he her his how i in is it know me my of on or rawnn she tell that the their them there they this to use used was web what when where which who with work worked you your worked do kind of local much any good many ever system website project projects practice".split(" "));
+const common = new Set("a about an and any are as at be by can com did do does for from get has have he her his how i in is it know me my of on or rawnn ron rhasdy ilupa she tell that the their them there they this to use used was web what when where which who with work worked you your worked do kind of local much any good many ever system website project projects practice".split(" "));
 
 // Checked in order, so the more specific topics come first.
 const topics = [
@@ -26,7 +26,7 @@ const roles = [
   { match: /\b(build|built|building|develop|developed|developer|development|code|coding|program|programming|frontend|backend|full-?stack)\b/, answer: () => `Projects built: ${byRole("Built")}.\n${skillText("Building")}` },
   { match: /\b(skills?|tools?|technolog(y|ies)|stack|languages?)\b/, answer: () => skills.map((s) => `${s.title}: ${s.text}`).join("\n") },
   { match: /\b(projects?|portfolio|work)\b/, answer: () => `Projects on this site: ${list(projects.map((p) => p.title))}.` },
-  { match: /\b(who|about|yourself|rawnn)\b/, answer: () => `${profile.about} ${profile.lead}` },
+  { match: /\b(who|about|yourself|rawnn|ron|rhasdy|ilupa)\b/, answer: () => `${profile.about} ${profile.lead}` },
 ];
 
 export function lookUp(question) {
