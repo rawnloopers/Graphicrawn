@@ -67,7 +67,7 @@ export const amigo = {
   status: "In development",
   figma: "",
   problem: "Local rules can be hard to find and hard to read. AMIGO is meant to let residents ask a question in plain words, read a short answer and see which ordinance it comes from.",
-  role: "I lead the project. I decide what it covers, set the rules for its answers and approve each stage. Built with Claude.",
+  role: "I lead the project. I decide what it covers, set the rules for its answers and approve each stage. I’m building it with Claude.",
   features: [
     "Answers questions about municipal ordinances in simple terms.",
     "Shows the source of each answer: the ordinance, the section and its exact words.",
@@ -177,7 +177,7 @@ export const capstones = {
 // Strongest first. Projects with an image are the featured ones: they come first on the Work page with their
 // screenshot, and the first three also show on Home. The rest are listed under "More projects" with their icon.
 // icon is a name from icons.js. alt describes the image, caption is an optional note under it, and result is an optional line on how it turned out.
-// status is optional. roles can be "Built", "Tested" and "Designed". They also decide which CV versions show the project.
+// status is optional, and is for work still in progress: "Built" then shows as "Building". roles can be "Built", "Tested" and "Designed". They also decide which CV versions show the project.
 // Add cv: false to keep a project out of the CV, so that every version stays at two pages. Add work: false to show it only in the CV.
 export const projects = [
   {

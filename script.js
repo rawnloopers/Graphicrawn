@@ -52,7 +52,7 @@ const projectText = (p) => [
 const projectRow = (p) => h("li", null,
   p.image ? projectPicture(p) : icon(p.icon),
   h("div", null, projectText(p)),
-  h("p", { class: "roles" }, p.roles.flatMap((role) => [h("span", { class: columns[role] }, role), " "])));
+  h("p", { class: "roles" }, p.roles.flatMap((role) => [h("span", { class: columns[role] }, p.status && role === "Built" ? "Building" : role), " "])));
 $("featured-projects").append(...featured.map(projectRow));
 $("projects").append(...shownProjects.filter((p) => !p.image).map(projectRow));
 $("home-projects").append(...featured.slice(0, 3).map((p) => h("li", null, projectPicture(p), projectText(p))));

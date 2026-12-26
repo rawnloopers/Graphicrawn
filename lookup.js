@@ -4,7 +4,7 @@ import { profile, services, studio, timo, capstones, projects, skills, certifica
 
 const words = (text) => text.toLowerCase().match(/[a-z0-9.+#]+/g)?.map((w) => w.replace(/\.+$/, "")) ?? [];
 const list = (items) => new Intl.ListFormat("en").format(items);
-const byRole = (role) => list(projects.filter((p) => p.roles.includes(role)).map((p) => p.title));
+const byRole = (role) => list(projects.filter((p) => p.roles.includes(role)).map((p) => (p.status ? `${p.title} (${p.status.toLowerCase()})` : p.title)));
 const skillText = (title) => skills.find((s) => s.title === title)?.text ?? "";
 
 const common = new Set("a about an and any are as at be by can com did do does for from get has have he her his how i in is it know me my of on or rawnn ron rhasdy ilupa she tell that the their them there they this to use used was web what when where which who with work worked you your worked do kind of local much any good many ever system website project projects practice student students systems".split(" "));
