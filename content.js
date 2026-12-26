@@ -316,9 +316,10 @@ export const certificates = [
   ] },
   { title: "Google AI Essentials", issuer: "Google on Coursera, 5 courses, with Credly badge", status: "Jun 2026", file: "certificates/google-ai-essentials.pdf", preview: "certificates/google-ai-essentials.webp", verify: "https://coursera.org/verify/specialization/ZHMBSB0JFOV1", courses: [
     { title: "Introduction to AI", status: "Jun 2026", file: "certificates/introduction-to-ai.pdf", preview: "certificates/introduction-to-ai.webp", verify: "https://coursera.org/verify/S8SEYLC3UYOD" },
-    { title: "Maximize Productivity with AI Tools", status: "Jun 2026" },
+    { title: "Maximize Productivity with AI Tools", status: "Jun 2026", file: "certificates/maximize-productivity-with-ai-tools.pdf", preview: "certificates/maximize-productivity-with-ai-tools.webp", verify: "https://coursera.org/verify/OJQZHID3ARXX" },
     { title: "Discover the Art of Prompting", status: "Jun 2026", file: "certificates/discover-the-art-of-prompting.pdf", preview: "certificates/discover-the-art-of-prompting.webp", verify: "https://coursera.org/verify/C005N1BFRS3N" },
     { title: "Use AI Responsibly", status: "Jun 2026", file: "certificates/use-ai-responsibly.pdf", preview: "certificates/use-ai-responsibly.webp", verify: "https://coursera.org/verify/NFTHO8GYS6DD" },
+    { title: "Stay Ahead of the AI Curve", status: "Jun 2026", file: "certificates/stay-ahead-of-the-ai-curve.pdf", preview: "certificates/stay-ahead-of-the-ai-curve.webp", verify: "https://coursera.org/verify/TWV5MX4SGW9W" },
   ] },
   { title: "Playwright Power Techniques: Fast and Reliable Web Testing", issuer: "Coursera", status: "Jan 2026", file: "certificates/playwright-power-techniques.pdf", preview: "certificates/playwright-power-techniques.webp", verify: "https://coursera.org/verify/AW8YK2P6XMRF" },
   { title: "Digital Engagement Platform Training: Microsoft 365", issuer: "Infobytes Solutions", status: "Nov 2024", file: "certificates/microsoft-365.pdf", preview: "certificates/microsoft-365.webp" },
