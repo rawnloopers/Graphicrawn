@@ -35,6 +35,7 @@ const row = ({ title, sub, side, items, symbol, picture, more = [] }) => h("li",
     more),
   side ? h("p", { class: "side" }, side) : null);
 
+$("tagline").textContent = profile.tagline;
 $("lead").textContent = profile.lead;
 $("about").textContent = profile.about;
 const shownProjects = projects.filter((p) => p.work !== false);
