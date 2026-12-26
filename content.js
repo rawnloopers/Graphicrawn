@@ -250,10 +250,12 @@ export const services = [
 
 export const skills = [
   { title: "Testing", icon: "flask-conical", role: "Tested", text: "Test planning, test case design, defect reporting, and functional, regression and usability testing. Automation with Cypress, Selenium and Playwright." },
-  { title: "Building", icon: "code", role: "Built", text: "HTML, CSS, JavaScript, TypeScript, React and Vue. Python, PHP and Node.js. SQL and database management. Git." },
+  { title: "Building", icon: "code", role: "Built", text: "HTML, CSS, JavaScript, TypeScript, React and Vue. Python, PHP and Node.js. Git." },
+  { title: "Databases", icon: "database", role: "Built", text: "PostgreSQL, MySQL and SQL. Database design, loading and checking large data files, and writing queries to analyze them." },
   { title: "Artificial intelligence", icon: "brain-circuit", role: "Built", text: "Retrieval-augmented generation (RAG), natural language processing (NLP), CrewAI, Ollama and running language models locally." },
   { title: "Designing", icon: "pen-tool", role: "Designed", text: "Wireframes and interfaces in Figma and Adobe XD. Branding, logos and promotional material in Canva and Photoshop." },
-  { title: "Web and IT support", icon: "monitor-cog", role: "Supported", text: "WordPress, Elementor, website maintenance, troubleshooting, user support, networking fundamentals, Microsoft Office and Google Workspace." },
+  { title: "Web and IT support", icon: "monitor-cog", role: "Supported", text: "WordPress, Elementor, website maintenance, troubleshooting, user support, Microsoft Office and Google Workspace." },
+  { title: "Networking", icon: "network", role: "Supported", text: "Network design, IP addressing and subnetting (VLSM), VLANs, OSPF routing, access control lists, port security, DHCP and DNS, practiced in Cisco Packet Tracer." },
   { title: "Managing projects", icon: "list-checks", text: "Project planning, requirements analysis, the software development lifecycle, Agile and Scrum." },
 ];
 

@@ -55,7 +55,7 @@ export function lookUp(question) {
 
   // A named tool, such as React or Figma
   const tools = asked.filter((w) => !roles.some((r) => r.match.test(w)));
-  const skill = skills.find((s) => words(s.text).some((w) => tools.includes(w)));
+  const skill = skills.find((s) => words(`${s.title} ${s.text}`).some((w) => tools.includes(w)));
   if (skill) return `Yes, that is listed under ${skill.title.toLowerCase()}. ${skill.text}`;
 
   return `This site doesn’t say. Email ${profile.email} to ask directly.`;
