@@ -8,6 +8,7 @@ export const profile = {
   lead: "I build web systems, test them until they hold up, and design how they look and work.",
   about: "I’m an IT professional with experience in software testing, web administration and software development. I also design as Graphicrawn and publish drone and travel videos as Studio LandTao.",
   email: "rawnrusdee11@gmail.com",
+  otherEmail: "rawnrusdee711@gmail.com",
   links: [
     { label: "GitHub", url: "https://github.com/rawnloopers" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/ron-rhasdy-a-ilupa-4a3938270" },

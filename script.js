@@ -161,6 +161,7 @@ function renderCv() {
       h("p", { class: "cv-title" }, version.title),
       h("p", { class: "cv-contact" },
         h("a", { href: `mailto:${profile.email}` }, profile.email),
+        " ", h("a", { href: `mailto:${profile.otherEmail}` }, profile.otherEmail),
         profile.links.filter((l) => l.label !== "Instagram")
           .flatMap((l) => [" ", h("a", { href: l.url }, l.url.replace(/^https:\/\/(www\.)?/, ""))]))),
     cvPart("Summary", [h("p", null, version.summary)]),
