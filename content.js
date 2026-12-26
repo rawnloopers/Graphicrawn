@@ -71,6 +71,7 @@ export const projects = [
     icon: "graduation-cap",
     text: "An academic platform focused on secure student data and engagement tools. I worked on it as a developer.",
     roles: ["Built"],
+    link: { label: "Visit e-SeQR", url: "https://e-seqr.com/" },
   },
   {
     title: "Playwright practice",
