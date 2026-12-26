@@ -1,5 +1,5 @@
 import {
-  profile, studio, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
+  profile, studio, dashboard, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
 } from "./content.js";
 import { icon } from "./icons.js";
 import { lookUp } from "./lookup.js";
@@ -119,6 +119,17 @@ $("videos-button").addEventListener("click", () => {
   document.body.append(player);
 });
 
+/* Trading dashboard */
+for (const part of ["name", "type", "note", "problem", "role", "tools"]) $(`dashboard-${part}`).textContent = dashboard[part];
+for (const part of ["features", "learned"]) $(`dashboard-${part}`).append(...dashboard[part].map((item) => h("li", null, item)));
+if (dashboard.live) {
+  $("dashboard-live").href = dashboard.live;
+  $("dashboard-live").hidden = false;
+}
+$("dashboard-screens").append(...dashboard.screens.map((s) => h("figure", s.phone ? { class: "phone" } : null,
+  h("img", { src: s.image, width: s.width, height: s.height, alt: `${s.alt} Sample data.`, loading: "lazy" }),
+  h("figcaption", null, `${s.text} (sample data)`))));
+
 /* CV */
 let version = cvVersions[0];
 
@@ -140,7 +151,7 @@ function renderCv() {
     cvPart("Summary", [h("p", null, version.summary)]),
     cvPart("Experience", experience.map((e) => cvItem({ title: e.title, side: e.dates, text: e.place, items: e.points }))),
     cvPart("Skills", [...skills.filter(fits), ...skills.filter((s) => !fits(s))].map((s) => cvItem({ title: s.title, text: s.text }))),
-    cvPart("Projects", projects.filter((p) => (role ? p.roles.includes(role) : p.roles.length)).map((p) => cvItem({ title: p.status ? `${p.title} (${p.status.toLowerCase()})` : p.title, text: p.text }))),
+    cvPart("Projects", projects.filter((p) => p.cv !== false && (role ? p.roles.includes(role) : p.roles.length)).map((p) => cvItem({ title: p.status ? `${p.title} (${p.status.toLowerCase()})` : p.title, text: p.text }))),
     cvPart("Education", education.map((e) => cvItem({ title: e.title, side: e.dates, text: e.place }))),
     cvPart("Certificates, training and eligibility", [...certificates, ...eligibility].map((c) => cvItem({ title: [c.title, c.issuer].filter(Boolean).join(", "), side: c.status }))),
   ].filter(Boolean));
@@ -171,7 +182,9 @@ function showPage() {
   const changed = page.hidden;
   pages.forEach((p) => { p.hidden = p !== page; });
   all("nav a").forEach((a) => {
-    if (a.getAttribute("href") === `#${page.id}`) a.setAttribute("aria-current", "page");
+    const target = a.getAttribute("href").slice(1);
+    if (target === page.id) a.setAttribute("aria-current", "page");
+    else if (target === page.dataset.menu) a.setAttribute("aria-current", "true");
     else a.removeAttribute("aria-current");
   });
   pageTitle = page.id === "home" ? siteTitle : `${page.querySelector("h1").textContent} | ${profile.name}`;

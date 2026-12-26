@@ -26,8 +26,41 @@ export const studio = {
   videos: ["7711015196763983111"],
 };
 
+// The trading dashboard has its own page. The images hold sample data only. Keep it that way.
+// live is the address behind the "View live dashboard" button. Leave it empty to hide the button.
+export const dashboard = {
+  name: "Gold & EURUSD Trading Dashboard",
+  type: "Personal research and UI project",
+  live: "",
+  problem: "Traders have to check news, bias, charts and risk in many places. I wanted one simple page that shows what matters before a trade.",
+  role: "I set the strategy, rules and design direction. Built with Claude.",
+  features: [
+    "Summary page with the bias, plan and next big news event for each pair.",
+    "Separate tabs for Gold, EURUSD, Signals, News, Grades and Hours.",
+    "Gold / EURUSD toggle showing entry, stop loss (SL), take profit (TP), risk and reward.",
+    "Charts with timeframe buttons: D1, H4, H1 and M5 for gold, and W1, D1, H4 and H1 for EURUSD.",
+    "Market condition labels: trending, consolidating, breaking out or reversing.",
+    "Session clock in Manila time.",
+    "Scheduled news and bias checks, and price alerts from MetaTrader 5 that never place trades.",
+    "Works on phone and desktop.",
+  ],
+  tools: "Claude, MetaTrader 5, Python, HTML/CSS/JavaScript and Figma.",
+  learned: [
+    "The first version was too crowded, so I split it into tabs with a simple summary first.",
+    "I tested the entry rules on past gold prices and they lost money: 6 wins in 60 trades over 90 days. It was a rough test, but it showed me to test a strategy before trusting it.",
+  ],
+  note: "For learning only. Not financial advice.",
+  screens: [
+    { image: "images/trading-dashboard-summary.webp", width: 1400, height: 1050, text: "Summary page with a chart and plan for each pair", alt: "Summary page with session times above a gold panel and a blue EURUSD panel, each with a bias, timeframe buttons and a candle chart." },
+    { image: "images/trading-dashboard-signals.webp", width: 1400, height: 1050, text: "Signals page with entry, SL, TP, risk and reward", alt: "Signals page with a Gold and EURUSD toggle, sample entry, SL and TP prices, a risk and reward drawing and a list of checks." },
+    { image: "images/trading-dashboard-phone-summary.webp", width: 640, height: 1385, phone: true, text: "Summary on a phone", alt: "The summary page on a phone, with the menu at the bottom of the screen." },
+    { image: "images/trading-dashboard-phone-signals.webp", width: 640, height: 1385, phone: true, text: "Signals on a phone", alt: "The Signals page on a phone, showing the sample gold plan." },
+  ],
+};
+
 // icon is a name from icons.js. To show a screenshot in its place, add image: "images/your-file.jpg".
 // status is optional. roles can be "Built", "Tested" and "Designed". They also decide which CV versions show the project.
+// Add cv: false to keep a project out of the CV, so that every version stays at two pages.
 export const projects = [
   {
     title: "AMIGO AI",
@@ -72,6 +105,14 @@ export const projects = [
     text: "An academic platform focused on secure student data and engagement tools. I worked on it as a developer.",
     roles: ["Built"],
     link: { label: "Visit e-SeQR", url: "https://e-seqr.com/" },
+  },
+  {
+    title: "Gold & EURUSD Trading Dashboard",
+    icon: "chart-candlestick",
+    text: "A personal research and UI project: one simple page that shows the news, bias, charts and risk that matter before a trade. I set the strategy, rules and design direction. Built with Claude.",
+    roles: ["Designed"],
+    link: { label: "See the dashboard project", url: "#dashboard" },
+    cv: false,
   },
   {
     title: "Playwright practice",
