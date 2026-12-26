@@ -6,7 +6,7 @@ export const profile = {
   firstName: "Ron",
   title: "IT professional",
   lead: "I build web systems, test them until they hold up, and design how they look and work.",
-  about: "I’m an IT professional with experience in software testing, web administration and software development. I also design as Graphicrawn.",
+  about: "I’m an IT professional with experience in software testing, web administration and software development. I also design as Graphicrawn and publish drone and travel videos as Studio LandTao.",
   email: "rawnrusdee11@gmail.com",
   links: [
     { label: "GitHub", url: "https://github.com/rawnloopers" },
