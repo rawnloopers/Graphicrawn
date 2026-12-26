@@ -87,6 +87,34 @@ export const amigo = {
   ],
 };
 
+// TIMO has its own page. The screens show test accounts only. Never use screens with real members' details.
+export const timo = {
+  name: "TIMO",
+  type: "Membership system for the MSU-Marawi Faculty Union",
+  status: "BSIT capstone project, 2022",
+  problem: "The union kept its members’ records on handwritten forms and in Microsoft Excel. Forms were hard to read, joining took a long time, and records could be lost or mixed up. Timo comes from a Meranaw word that means to keep or to organize.",
+  role: "This was my own capstone project at Mindanao State University. I interviewed union officers and members, designed the database and the screens, built the system and ran the usability test.",
+  features: [
+    "Members apply online, or a college representative enters a paper form for them.",
+    "The Committee on Membership reviews each application and approves or declines it.",
+    "Members see their profile, monthly contribution, and the status of their loan and service requests.",
+    "Members can apply for loans and union services online.",
+    "Officers update member records, including when someone retires or resigns.",
+    "Each person sees only what their role allows.",
+  ],
+  tools: "React, Material UI, Node.js, Sequelize and MySQL.",
+  results: [
+    "Six union members and officers tried the system with made-up data, then rated it 4.6 out of 5 on average.",
+    "“This system is useful and reliable” scored highest, at 5.0.",
+    "Handling of invalid inputs scored lowest, at 3.8, so clearer error messages were the main thing to improve.",
+  ],
+  screens: [
+    { image: "images/timo-home.webp", width: 1023, height: 482, sample: false, text: "Welcome page", alt: "The TIMO welcome page, with a log in button over a photo of a campus building." },
+    { image: "images/timo-register.webp", width: 1404, height: 653, sample: false, text: "Registration in three steps", alt: "The registration form, with steps for filling in the form, verification and a thank you page." },
+    { image: "images/timo-dashboard.webp", width: 1425, height: 660, text: "Member dashboard with contributions and requests", alt: "The dashboard, with a menu on the left, the monthly contribution, months in the union and a table of loan requests." },
+  ],
+};
+
 // icon is a name from icons.js. To show a screenshot in its place, add image: "images/your-file.jpg".
 // status is optional. roles can be "Built", "Tested" and "Designed". They also decide which CV versions show the project.
 // Add cv: false to keep a project out of the CV, so that every version stays at two pages.
@@ -102,8 +130,9 @@ export const projects = [
   {
     title: "TIMO",
     icon: "users",
-    text: "A web-based information management system for the MSU-Marawi Faculty Union. I contributed to the system architecture, the testing and the interface.",
+    text: "A web-based information management system for the MSU-Marawi Faculty Union. My capstone project: I designed, built and tested it.",
     roles: ["Built", "Tested", "Designed"],
+    link: { label: "See the TIMO project", url: "#timo" },
   },
   {
     title: "Ranao HRS",
