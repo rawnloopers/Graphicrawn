@@ -121,7 +121,7 @@ $("videos-button").addEventListener("click", () => {
 
 /* Projects with their own page */
 function fillProject(id, project, link) {
-  for (const part of ["name", "type", "status", "note", "about", "problem", "role", "tools", "stage"]) {
+  for (const part of ["name", "type", "status", "note", "problem", "role", "tools", "stage"]) {
     if (project[part]) $(`${id}-${part}`).textContent = project[part];
   }
   for (const part of ["features", "learned", "results"]) {
@@ -131,7 +131,7 @@ function fillProject(id, project, link) {
     $(`${id}-${link}`).href = project[link];
     $(`${id}-${link}`).hidden = false;
   }
-  if (project.screens) $(`${id}-screens`).append(...project.screens.map((s) => h("figure", s.phone ? { class: "phone" } : null,
+  $(`${id}-screens`).append(...project.screens.map((s) => h("figure", s.phone ? { class: "phone" } : null,
     h("img", { src: s.image, width: s.width, height: s.height, alt: s.sample === false ? s.alt : `${s.alt} Sample data.`, loading: "lazy" }),
     h("figcaption", null, s.sample === false ? s.text : `${s.text} (sample data)`))));
 }

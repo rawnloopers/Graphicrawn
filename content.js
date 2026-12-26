@@ -115,13 +115,27 @@ export const timo = {
   ],
 };
 
-// Eseqr has its own page. What it does comes from e-seqr.com. Ron was one developer on a team, so do not credit the whole system to Ron.
+// Eseqr has its own page. The product and its screens belong to Marawi IT Solutions, so keep the credit.
+// Ron was one junior developer on the team: list the product's features as the product's, never as Ron's own work.
 export const eseqr = {
   name: "Eseqr",
-  type: "Record authentication system with encrypted QR codes",
+  type: "Record authentication system by Marawi IT Solutions (ITS Marawi)",
   website: "https://e-seqr.com/",
-  about: "Eseqr checks whether records such as IDs, diplomas, transcripts and certificates are real. It puts a record’s details in an encrypted QR code that can be checked anywhere, even offline. The finished version is online at e-seqr.com.",
-  role: "I was one of the junior developers on the team. I worked on the coding and the testing.",
+  problem: "Fake IDs, diplomas, transcripts and certificates are hard to spot, and the databases that could prove a record is real are often out of reach offline. e-SeQR, short for Electronic Secured QR-Code, puts an encrypted QR code on the record itself, as a seal that can be checked.",
+  role: "I was one of the junior developers on the team at ITS Marawi. I worked on the coding and the testing.",
+  features: [
+    "Creates encrypted QR codes for records such as IDs, vehicle passes, diplomas, certificates and transcripts.",
+    "Scans a code to check a record’s details, even offline.",
+    "Lets institutions manage their records and the QR codes they issue.",
+    "Lets members keep track of their own records.",
+    "Shows activity and analytics to members and institutions.",
+  ],
+  screens: [
+    { image: "images/eseqr-home.webp", width: 640, height: 993, phone: true, sample: false, text: "Home page, with a button to scan a code", alt: "The e-SeQR home page on a phone, with sign-in steps and a Scan Now button." },
+    { image: "images/eseqr-about.webp", width: 640, height: 993, phone: true, sample: false, text: "What the product is for", alt: "A page introducing the Electronic Secure QR-Code as a way to counter fake records." },
+    { image: "images/eseqr-member.webp", width: 640, height: 993, phone: true, sample: false, text: "Plan for members", alt: "The Member plan, listing scanning, record tracking, activity analytics and record collections." },
+    { image: "images/eseqr-enterprise.webp", width: 640, height: 993, phone: true, sample: false, text: "Plan for institutions", alt: "The Enterprise plan, listing scanning, institution record management, analytics and self-service QR applications." },
+  ],
 };
 
 // icon is a name from icons.js. To show a screenshot in its place, add image: "images/your-file.jpg".
@@ -170,7 +184,7 @@ export const projects = [
   {
     title: "Eseqr",
     icon: "graduation-cap",
-    text: "A record authentication system that uses encrypted QR codes to check IDs, diplomas and other records. I was one of the junior developers and worked on the coding and the testing.",
+    text: "A record authentication system by ITS Marawi that uses encrypted QR codes to check IDs, diplomas and other records. I was one of the junior developers and worked on the coding and the testing.",
     roles: ["Built", "Tested"],
     link: { label: "See the Eseqr project", url: "#eseqr" },
   },
