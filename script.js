@@ -42,7 +42,8 @@ $("projects").append(...projects.map((p) => h("li", null,
   h("div", null,
     h("h3", null, p.title),
     p.status ? h("p", { class: "status" }, p.status) : null,
-    h("p", null, p.text, p.link ? [" ", h("a", { href: p.link.url }, p.link.label)] : null)),
+    h("p", null, p.text),
+    p.link ? h("p", { class: "more" }, h("a", { href: p.link.url }, p.link.label)) : null),
   h("p", { class: "roles" }, p.roles.flatMap((role) => [h("span", { class: columns[role] }, role), " "])))));
 $("service-list").append(...services.map((s) => row({
   title: s.title, sub: s.text, symbol: s.icon,
