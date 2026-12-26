@@ -219,6 +219,35 @@ export const projects = [
   },
 ];
 
+// What visitors can ask you to do. The home page button opens this list. link shows an example of the work.
+export const services = [
+  {
+    title: "Web systems", icon: "code",
+    text: "Web applications and information systems, from the database to the screens people use.",
+    link: { label: "See my projects", url: "#work" },
+  },
+  {
+    title: "Websites", icon: "globe",
+    text: "WordPress and Elementor sites: updates, maintenance, fixes and improvements to how they work.",
+    link: { label: "See my experience", url: "#experience" },
+  },
+  {
+    title: "Software testing", icon: "search-check",
+    text: "Test plans, test cases and clear bug reports, checked by hand or automated with Cypress, Selenium and Playwright.",
+    link: { label: "See what testing showed on TIMO", url: "#timo" },
+  },
+  {
+    title: "Interface design", icon: "pen-tool",
+    text: "Wireframes and screens in Figma and Adobe XD, for websites and phone apps.",
+    link: { label: "See the AMIGO AI design", url: "#amigo" },
+  },
+  {
+    title: "Branding and graphics", icon: "palette",
+    text: "Logos, branding and promotional material for local businesses, made as Graphicrawn.",
+    link: { label: "See the designs on Instagram", url: "https://www.instagram.com/graphicrawn" },
+  },
+];
+
 export const skills = [
   { title: "Testing", icon: "flask-conical", role: "Tested", text: "Test planning, test case design, defect reporting, and functional, regression and usability testing. Automation with Cypress, Selenium and Playwright." },
   { title: "Building", icon: "code", role: "Built", text: "HTML, CSS, JavaScript, TypeScript, React and Vue. Python, PHP and Node.js. SQL and database management. Git." },

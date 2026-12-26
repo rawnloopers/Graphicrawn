@@ -1,5 +1,5 @@
 import {
-  profile, studio, amigo, timo, eseqr, dashboard, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
+  profile, services, studio, amigo, timo, eseqr, dashboard, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
 } from "./content.js";
 import { icon } from "./icons.js";
 import { lookUp } from "./lookup.js";
@@ -44,6 +44,10 @@ $("projects").append(...projects.map((p) => h("li", null,
     p.status ? h("p", { class: "status" }, p.status) : null,
     h("p", null, p.text, p.link ? [" ", h("a", { href: p.link.url }, p.link.label)] : null)),
   h("p", { class: "roles" }, p.roles.flatMap((role) => [h("span", { class: columns[role] }, role), " "])))));
+$("service-list").append(...services.map((s) => row({
+  title: s.title, sub: s.text, symbol: s.icon,
+  more: s.link ? [h("p", { class: "more" }, h("a", { href: s.link.url }, s.link.label))] : [],
+})));
 $("skill-list").append(...skills.map((s) => h("div", null, icon(s.icon), h("h3", null, s.title), h("p", null, s.text))));
 
 /* Certificates: each one opens in a preview, and can be downloaded or checked with its issuer */
@@ -367,7 +371,7 @@ function show(row, rows) {
 
 /* Bugs a visitor can plant, one after another */
 const bugs = ["contrast", "link", "target"];
-const email = $("email").getAttribute("href");
+const servicesLink = $("see-services").getAttribute("href");
 let planted = 0;
 
 $("bug").addEventListener("click", () => {
@@ -377,7 +381,7 @@ $("bug").addEventListener("click", () => {
     root.dataset.bug = bugs[planted % bugs.length];
     planted += 1;
   }
-  $("email").setAttribute("href", root.dataset.bug === "link" ? "#" : email);
+  $("see-services").setAttribute("href", root.dataset.bug === "link" ? "#" : servicesLink);
   $("bug").textContent = root.dataset.bug ? "Fix the bug" : "Plant a bug";
   runChecks();
 });

@@ -55,7 +55,10 @@ nav a[aria-current] { color: var(--navy); font-weight: 600; text-decoration: und
 #theme { justify-content: center; width: 44px; margin: 0 -10px 0 auto; padding: 0; border: 0; background: none; cursor: pointer; white-space: nowrap; }
 .hero h1 { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(1.5rem, 3vw, 2.5rem); color: var(--navy); font-size: clamp(2.9rem, 7.4vw, 6rem); line-height: 1; letter-spacing: -0.04em; }
 .intro p { max-width: 32em; color: var(--quiet); }
-.intro .lead { margin-bottom: 1rem; color: var(--ink); font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.35; text-wrap: pretty; }
+.intro .actions { margin-block: 1.75rem; }
+.text-link { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 0.6rem; font-weight: 600; }
+.rows .more { margin-top: 0.4rem; }
+.intro .lead { color: var(--ink); font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.35; text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 
 .icon { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
@@ -217,7 +220,8 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; color: i
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; }
 .social { display: flex; flex-wrap: wrap; gap: 0 2rem; }
 
-@media (max-width: 860px) {
+@media (max-width: 880px) {
+  nav .first { display: none; } /* keeps the menu on one line; Home also links to the services */
   .split { grid-template-columns: 1fr; gap: 1.75rem; }
   .projects > li { grid-template-columns: auto 1fr; gap: 0.6rem 1.25rem; }
   .projects > li > .roles { grid-column: 2; }
@@ -236,6 +240,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   nav .icon { display: block; width: 1.4rem; height: 1.4rem; }
 
   .actions .button { flex: 1; justify-content: center; min-width: max-content; }
+  .hero .actions .button { padding-inline: 0.9rem; }
+  .hero .text-link { flex-basis: 100%; justify-content: center; min-height: 44px; }
   .rows > li { flex-wrap: wrap; gap: 0.6rem 1.25rem; padding-block: 1.4rem; }
   .rows > li > div { flex: 1 1 60%; }
   .rows .side { flex-basis: 100%; }

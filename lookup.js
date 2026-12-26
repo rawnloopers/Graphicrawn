@@ -1,6 +1,6 @@
 // Answers questions from content.js by matching words. Used while no AI is connected,
 // and whenever the AI cannot answer.
-import { profile, studio, projects, skills, certificates, eligibility, experience, education } from "./content.js";
+import { profile, services, studio, projects, skills, certificates, eligibility, experience, education } from "./content.js";
 
 const words = (text) => text.toLowerCase().match(/[a-z0-9.+#]+/g)?.map((w) => w.replace(/\.+$/, "")) ?? [];
 const list = (items) => new Intl.ListFormat("en").format(items);
@@ -11,6 +11,7 @@ const common = new Set("a about an and any are as at be by can com did do does f
 
 // Checked in order, so the more specific topics come first.
 const topics = [
+  { match: /\b(services?|offers?|help)\b/, answer: () => `${services.map((s) => `${s.title}: ${s.text}`).join("\n")}\nTo ask about a project, email ${profile.email}.` },
   { match: /\b(contact|email|e-mail|hire|touch|reach|message|available|linkedin|github|instagram)\b/, answer: () => `Email ${profile.email}. You can also find ${profile.firstName} on ${list(profile.links.map((l) => l.label))}, linked at the bottom of this page.` },
   { match: /\b(cv|resume|résumé)\b/, answer: () => "Open CV in the menu. You can choose a general, developer, QA tester or designer version and save it as a PDF." },
   { match: /\b(certificates?|certifications?|certified|eligibility|civil service|scholar|scholarship)\b/, answer: () => [...certificates, ...eligibility].map((c) => `${[c.title, c.issuer].filter(Boolean).join(", ")}${c.status ? ` (${c.status})` : ""}`).join("\n") },
