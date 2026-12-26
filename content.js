@@ -58,6 +58,35 @@ export const dashboard = {
   ],
 };
 
+// AMIGO AI has its own page. The images are designs with sample records, not real ordinances. Keep it that way.
+// figma is the address behind the "View the design in Figma" button. Leave it empty to hide the button.
+export const amigo = {
+  name: "AMIGO AI",
+  type: "Ordinance and public service information assistant for Naawan, Misamis Oriental",
+  status: "In development",
+  figma: "",
+  problem: "Local rules can be hard to find and hard to read. AMIGO is meant to let residents ask a question in plain words, read a short answer and see which ordinance it comes from.",
+  role: "I lead the project. I decide what it covers, set the rules for its answers and approve each stage. Built with Claude.",
+  features: [
+    "Answers questions about municipal ordinances in simple terms.",
+    "Shows the source of each answer: the ordinance, the section and its exact words.",
+    "Marks every ordinance as active, amended, repealed or draft.",
+    "Says so when it cannot verify an answer, and points to the right office instead of guessing.",
+    "Lets residents browse and search the ordinances themselves.",
+    "Keeps emergency hotlines and municipal offices one tap away.",
+    "Designed for senior citizens and people who rarely use apps, with plain words and big buttons.",
+  ],
+  tools: "Figma and Claude.",
+  stage: "AMIGO is still being built and is not open to the public yet. The screens here are designs filled with sample records.",
+  note: "A prototype, not an official service of the Municipality of Naawan. For guidance only, not legal advice.",
+  screens: [
+    { image: "images/amigo-home.webp", width: 640, height: 1385, phone: true, text: "Ask a question", alt: "AMIGO home screen with a question box, popular questions, and buttons to browse ordinances or get emergency help." },
+    { image: "images/amigo-answer.webp", width: 640, height: 1385, phone: true, text: "An answer with its source", alt: "An answer about sorting waste in simple terms, above the ordinance section it comes from and its active status." },
+    { image: "images/amigo-ordinances.webp", width: 640, height: 1385, phone: true, text: "Browse ordinances by topic and status", alt: "A list of four example ordinances marked active, amended, repealed and draft." },
+    { image: "images/amigo-no-answer.webp", width: 640, height: 1385, phone: true, text: "No verified answer, so it won’t guess", alt: "A screen that says AMIGO could not verify an answer and suggests the Business Permits and Licensing office." },
+  ],
+};
+
 // icon is a name from icons.js. To show a screenshot in its place, add image: "images/your-file.jpg".
 // status is optional. roles can be "Built", "Tested" and "Designed". They also decide which CV versions show the project.
 // Add cv: false to keep a project out of the CV, so that every version stays at two pages.
@@ -68,6 +97,7 @@ export const projects = [
     icon: "landmark",
     text: "An AI-powered municipal ordinance and public service information assistant for Naawan, Misamis Oriental.",
     roles: ["Built"],
+    link: { label: "See the AMIGO AI project", url: "#amigo" },
   },
   {
     title: "TIMO",

@@ -129,11 +129,12 @@ nav .icon { display: none; }
 #videos iframe[src*="/player/"] { display: block; width: 100%; max-width: 22rem; aspect-ratio: 9 / 16; margin-top: 1.75rem; border: 0; border-radius: 6px; background: #000; }
 #videos .tiktok-embed { max-width: 720px; min-width: 288px; margin: 1.75rem 0 0; }
 
-/* Trading dashboard */
-#dashboard .lead { margin-top: 0.75rem; font-size: 1.25rem; }
-#dashboard .split > p, #dashboard .split > div > p { max-width: 38em; }
-#dashboard .split > .points { margin-top: 0; }
-#dashboard .points li + li { margin-top: 0.5rem; }
+/* Projects with their own page */
+.project .status { margin-top: 0.75rem; color: var(--navy); font-weight: 600; }
+.project .lead { margin-top: 0.75rem; font-size: 1.25rem; }
+.project .split > p, .project .split > div > p { max-width: 38em; }
+.project .split > .points { margin-top: 0; }
+.project .points li + li { margin-top: 0.5rem; }
 .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.75rem; }
 .screens figure { grid-column: 1 / -1; margin: 0; }
 .screens .phone { grid-column: auto; max-width: 20rem; }

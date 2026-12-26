@@ -1,5 +1,5 @@
 import {
-  profile, studio, dashboard, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
+  profile, studio, amigo, dashboard, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
 } from "./content.js";
 import { icon } from "./icons.js";
 import { lookUp } from "./lookup.js";
@@ -119,16 +119,24 @@ $("videos-button").addEventListener("click", () => {
   document.body.append(player);
 });
 
-/* Trading dashboard */
-for (const part of ["name", "type", "note", "problem", "role", "tools"]) $(`dashboard-${part}`).textContent = dashboard[part];
-for (const part of ["features", "learned"]) $(`dashboard-${part}`).append(...dashboard[part].map((item) => h("li", null, item)));
-if (dashboard.live) {
-  $("dashboard-live").href = dashboard.live;
-  $("dashboard-live").hidden = false;
+/* Projects with their own page */
+function fillProject(id, project, link) {
+  for (const part of ["name", "type", "status", "note", "problem", "role", "tools", "stage"]) {
+    if (project[part]) $(`${id}-${part}`).textContent = project[part];
+  }
+  for (const part of ["features", "learned"]) {
+    if (project[part]) $(`${id}-${part}`).append(...project[part].map((item) => h("li", null, item)));
+  }
+  if (project[link]) {
+    $(`${id}-${link}`).href = project[link];
+    $(`${id}-${link}`).hidden = false;
+  }
+  $(`${id}-screens`).append(...project.screens.map((s) => h("figure", s.phone ? { class: "phone" } : null,
+    h("img", { src: s.image, width: s.width, height: s.height, alt: `${s.alt} Sample data.`, loading: "lazy" }),
+    h("figcaption", null, `${s.text} (sample data)`))));
 }
-$("dashboard-screens").append(...dashboard.screens.map((s) => h("figure", s.phone ? { class: "phone" } : null,
-  h("img", { src: s.image, width: s.width, height: s.height, alt: `${s.alt} Sample data.`, loading: "lazy" }),
-  h("figcaption", null, `${s.text} (sample data)`))));
+fillProject("amigo", amigo, "figma");
+fillProject("dashboard", dashboard, "live");
 
 /* CV */
 let version = cvVersions[0];
