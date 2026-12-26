@@ -220,8 +220,10 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; color: i
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; }
 .social { display: flex; flex-wrap: wrap; gap: 0 2rem; }
 
+/* These keep the menu on one line. Home also links to both pages. */
+@media (max-width: 959px) { nav .first { display: none; } }
+@media (max-width: 860px) { nav .second { display: none; } }
 @media (max-width: 880px) {
-  nav .first { display: none; } /* keeps the menu on one line; Home also links to the services */
   .split { grid-template-columns: 1fr; gap: 1.75rem; }
   .projects > li { grid-template-columns: auto 1fr; gap: 0.6rem 1.25rem; }
   .projects > li > .roles { grid-column: 2; }
@@ -236,7 +238,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   nav { position: fixed; inset: auto 0 0; z-index: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; height: 4.25rem; border-top: 1px solid var(--line); background: var(--paper); }
   nav a { flex-direction: column; justify-content: center; gap: 0.4rem; min-width: 0; color: var(--quiet); font-size: 0.75rem; }
   nav a[aria-current] { text-decoration: none; box-shadow: inset 0 2px 0 var(--navy); }
-  nav .wide { display: none; } /* the bar holds five; Home and Work also link to the studio */
+  nav .wide { display: none; } /* the bar holds five; Home also links to the hidden pages */
   nav .icon { display: block; width: 1.4rem; height: 1.4rem; }
 
   .actions .button { flex: 1; justify-content: center; min-width: max-content; }

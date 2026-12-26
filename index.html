@@ -12,12 +12,12 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314285A'/%3E%3Cpath d='M9 25V7h8a6 6 0 0 1 1 11.9L24 25h-5l-5-6v6z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <!-- When files change together, give every v= below the same new value, so that a phone never mixes old and new files. -->
-  <link rel="stylesheet" href="style.css?v=2026-12-26n">
+  <link rel="stylesheet" href="style.css?v=2026-12-26p">
   <script type="importmap">
   { "imports": {
-    "./content.js": "./content.js?v=2026-12-26n",
-    "./lookup.js": "./lookup.js?v=2026-12-26n",
-    "./icons.js": "./icons.js?v=2026-12-26n"
+    "./content.js": "./content.js?v=2026-12-26p",
+    "./lookup.js": "./lookup.js?v=2026-12-26p",
+    "./icons.js": "./icons.js?v=2026-12-26p"
   } }
   </script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || document.documentElement.dataset.theme || ""; } catch {}</script>
@@ -31,7 +31,8 @@
     <nav aria-label="Main">
       <a class="wide first" href="#services" data-icon="list-checks">Services</a>
       <a href="#work" data-icon="layout-grid">Work</a>
-      <a class="wide" href="#studio" data-icon="clapperboard">Studio</a>
+      <a class="wide" href="#skills" data-icon="code">Skills</a>
+      <a class="wide second" href="#studio" data-icon="clapperboard">Studio</a>
       <a href="#experience" data-icon="briefcase">Experience</a>
       <a href="#certificates" data-icon="award">Certificates</a>
       <a href="#cv" data-icon="file-text">CV</a>
@@ -84,7 +85,8 @@
     <h2>Look around</h2>
     <ul class="rows links">
       <li data-icon="list-checks"><div><h3><a href="#services">Services</a></h3><p>What I can do for you.</p></div></li>
-      <li data-icon="layout-grid"><div><h3><a href="#work">Work</a></h3><p>Projects I built, tested and designed, and the skills behind them.</p></div></li>
+      <li data-icon="layout-grid"><div><h3><a href="#work">Work</a></h3><p>Projects I built, tested and designed.</p></div></li>
+      <li data-icon="code"><div><h3><a href="#skills">Skills</a></h3><p>What I know and the tools I use.</p></div></li>
       <li data-icon="clapperboard"><div><h3><a href="#studio">Studio LandTao</a></h3><p>My drone and travel videos.</p></div></li>
       <li data-icon="briefcase"><div><h3><a href="#experience">Experience</a></h3><p>Where I have worked and studied.</p></div></li>
       <li data-icon="award"><div><h3><a href="#certificates">Certificates</a></h3><p>Training, eligibility and scholarship.</p></div></li>
@@ -120,7 +122,27 @@
   <section class="tinted band">
     <div class="wrap split">
       <h2>Skills</h2>
-      <div id="skill-list" class="skills"></div>
+      <div>
+        <p>What I know and the tools I use, from testing to networking.</p>
+        <p class="actions"><a class="button" data-icon="code" href="#skills">See my skills</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="skills" class="page" hidden>
+  <div class="wrap title"><h1>Skills</h1></div>
+  <section class="wrap split band">
+    <h2>What I work with</h2>
+    <div id="skill-list" class="skills"></div>
+  </section>
+  <section class="tinted band">
+    <div class="wrap split">
+      <h2>See them in use</h2>
+      <div>
+        <p>My projects show where I used many of these.</p>
+        <p class="actions"><a class="button" data-icon="layout-grid" href="#work">My works</a></p>
+      </div>
     </div>
   </section>
 </div>
@@ -380,6 +402,6 @@
   </div>
 </footer>
 
-<script type="module" src="script.js?v=2026-12-26n"></script>
+<script type="module" src="script.js?v=2026-12-26p"></script>
 </body>
 </html>
