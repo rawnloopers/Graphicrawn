@@ -1,13 +1,13 @@
 // Answers questions from content.js by matching words. Used while no AI is connected,
 // and whenever the AI cannot answer.
-import { profile, services, studio, projects, skills, certificates, eligibility, experience, education } from "./content.js";
+import { profile, services, studio, timo, capstones, projects, skills, certificates, eligibility, experience, education } from "./content.js";
 
 const words = (text) => text.toLowerCase().match(/[a-z0-9.+#]+/g)?.map((w) => w.replace(/\.+$/, "")) ?? [];
 const list = (items) => new Intl.ListFormat("en").format(items);
 const byRole = (role) => list(projects.filter((p) => p.roles.includes(role)).map((p) => p.title));
 const skillText = (title) => skills.find((s) => s.title === title)?.text ?? "";
 
-const common = new Set("a about an and any are as at be by can com did do does for from get has have he her his how i in is it know me my of on or rawnn ron rhasdy ilupa she tell that the their them there they this to use used was web what when where which who with work worked you your worked do kind of local much any good many ever system website project projects practice".split(" "));
+const common = new Set("a about an and any are as at be by can com did do does for from get has have he her his how i in is it know me my of on or rawnn ron rhasdy ilupa she tell that the their them there they this to use used was web what when where which who with work worked you your worked do kind of local much any good many ever system website project projects practice student students systems".split(" "));
 
 // Checked in order, so the more specific topics come first.
 const topics = [
@@ -36,6 +36,10 @@ export function lookUp(question) {
 
   if (/\b(drones?|videos?|films?|filming|travel|landtao|tiktok|facebook)\b/.test(text)) {
     return `${studio.text} See the Studio page, or @${studio.tiktok} on TikTok.`;
+  }
+
+  if (/\bcapstones?\b/.test(text)) {
+    return `${timo.name}: ${timo.role}\n${capstones.role} The systems: ${list(capstones.groups.flatMap((g) => g.systems.map((s) => s.title)))}.`;
   }
 
   const role = roles.find((r) => r.match.test(text));

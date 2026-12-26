@@ -1,5 +1,5 @@
 import {
-  profile, services, studio, amigo, timo, eseqr, dashboard, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
+  profile, services, studio, amigo, timo, eseqr, dashboard, capstones, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
 } from "./content.js";
 import { icon } from "./icons.js";
 import { lookUp } from "./lookup.js";
@@ -81,7 +81,10 @@ const certificateRow = (symbol) => (c) => row({
 });
 const placeRow = (e) => row({
   title: e.title, sub: e.place, side: e.dates, items: e.points,
-  more: e.document ? [h("p", { class: "document" }, e.document.title), certificateActions(e.document)] : [],
+  more: [
+    e.link ? h("p", { class: "more" }, h("a", { href: e.link.url }, e.link.label)) : null,
+    ...(e.document ? [h("p", { class: "document" }, e.document.title), certificateActions(e.document)] : []),
+  ],
 });
 $("job-list").append(...experience.map(placeRow));
 $("education-list").append(...education.map(placeRow));
@@ -129,14 +132,14 @@ function fillProject(id, project, link) {
   for (const part of ["name", "type", "status", "note", "problem", "role", "tools", "stage"]) {
     if (project[part]) $(`${id}-${part}`).textContent = project[part];
   }
-  for (const part of ["features", "learned", "results"]) {
+  for (const part of ["features", "learned", "results", "steps"]) {
     if (project[part]) $(`${id}-${part}`).append(...project[part].map((item) => h("li", null, item)));
   }
   if (project[link]) {
     $(`${id}-${link}`).href = project[link];
     $(`${id}-${link}`).hidden = false;
   }
-  $(`${id}-screens`).append(...project.screens.map((s) => h("figure", s.phone ? { class: "phone" } : null,
+  if (project.screens) $(`${id}-screens`).append(...project.screens.map((s) => h("figure", s.phone ? { class: "phone" } : null,
     h("img", { src: s.image, width: s.width, height: s.height, alt: s.sample === false ? s.alt : `${s.alt} Sample data.`, loading: "lazy" }),
     h("figcaption", null, s.sample === false ? s.text : `${s.text} (sample data)`))));
 }
@@ -144,6 +147,11 @@ fillProject("amigo", amigo, "figma");
 fillProject("timo", timo);
 fillProject("eseqr", eseqr, "website");
 fillProject("dashboard", dashboard, "live");
+fillProject("capstones", capstones);
+$("capstones-groups").append(...capstones.groups.flatMap((group) => [
+  h("h2", null, group.title),
+  h("ul", { class: "systems" }, group.systems.map((s) => h("li", null, h("h3", null, s.title), s.text ? h("p", null, s.text) : null))),
+]));
 
 /* CV */
 let version = cvVersions[0];

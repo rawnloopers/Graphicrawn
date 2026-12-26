@@ -139,6 +139,39 @@ export const eseqr = {
   ],
 };
 
+// The student systems tested at MSU Naawan have their own page. Students built them: list Ron's part as testing only,
+// and never add the students' names, photos of their documents or any login details.
+export const capstones = {
+  name: "Student capstone systems",
+  type: "Systems built by BSIT students, tested for Mindanao State University – Naawan",
+  role: "I test these systems as a part-time quality assurance tester. The students design and build them, and most of these systems have already been defended.",
+  steps: [
+    "Test each system by hand, from test cases to documented defects.",
+    "Check that it works, that it is easy to use and that it meets the project’s requirements.",
+    "Give the student developers structured feedback.",
+  ],
+  groups: [
+    { title: "Health and public service", systems: [
+      { title: "Hospital Meal Planner", text: "Meal planning and inventory management for MOPH-Manticao." },
+      { title: "Tating’s Birthing Home", text: "Information management for a birthing home and family planning clinic." },
+      { title: "iMSWDO-AMS", text: "Assistance management for the Municipal Social Welfare and Development Office of Initao, Misamis Oriental." },
+      { title: "Sangguniang Kabataan of Naawan", text: "Information management for activities, budget transparency and reporting." },
+    ] },
+    { title: "Schools and students", systems: [
+      { title: "Digital Election System", text: "Elections for the Supreme Student Council of MSU Naawan." },
+      { title: "Chronicase", text: "A digital yearbook for Naawan Central School." },
+      { title: "Student Records Management System" },
+      { title: "Learners’ Information System" },
+    ] },
+    { title: "Tourism and operations", systems: [
+      { title: "Manticao Public Market", text: "Rental management for the public market." },
+      { title: "LakbayNaawan", text: "An itinerary and cost mapping web application for Naawan tourism." },
+      { title: "LAMMS", text: "Attendance monitoring and management." },
+      { title: "WoodLand", text: "A suite information management system." },
+    ] },
+  ],
+};
+
 // icon is a name from icons.js. To show a screenshot in its place, add image: "images/your-file.jpg".
 // status is optional. roles can be "Built", "Tested" and "Designed". They also decide which CV versions show the project.
 // Add cv: false to keep a project out of the CV, so that every version stays at two pages.
@@ -163,6 +196,14 @@ export const projects = [
     icon: "building-2",
     text: "A human resource system by ITS Marawi. I developed core modules, debugged them and automated their tests.",
     roles: ["Built", "Tested"],
+  },
+  {
+    title: "Student capstone systems",
+    icon: "list-checks",
+    text: "Twelve systems built by BSIT students at MSU Naawan, for health care, schools, local government and tourism. I test them and report what needs fixing.",
+    roles: ["Tested"],
+    link: { label: "See the systems I tested", url: "#capstones" },
+    cv: false,
   },
   {
     title: "MSU Naawan website",
@@ -265,8 +306,9 @@ export const experience = [
     title: "Quality Assurance Tester (part-time)",
     place: "Mindanao State University – Naawan",
     dates: "Dec 2024 to present",
+    link: { label: "See the systems I tested", url: "#capstones" },
     points: [
-      "Test student capstone projects by hand, from test cases to documented defects.",
+      "Test student capstone projects by hand (twelve so far) and document their defects.",
       "Review functionality, usability and compliance with project requirements.",
       "Give student developers structured feedback as QA reviewer and technical adviser.",
     ],
