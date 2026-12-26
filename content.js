@@ -115,6 +115,15 @@ export const timo = {
   ],
 };
 
+// Eseqr has its own page. What it does comes from e-seqr.com. Ron was one developer on a team, so do not credit the whole system to Ron.
+export const eseqr = {
+  name: "Eseqr",
+  type: "Record authentication system with encrypted QR codes",
+  website: "https://e-seqr.com/",
+  about: "Eseqr checks whether records such as IDs, diplomas, transcripts and certificates are real. It puts a record’s details in an encrypted QR code that can be checked anywhere, even offline. The finished version is online at e-seqr.com.",
+  role: "I was one of the junior developers on the team. I worked on the coding and the testing.",
+};
+
 // icon is a name from icons.js. To show a screenshot in its place, add image: "images/your-file.jpg".
 // status is optional. roles can be "Built", "Tested" and "Designed". They also decide which CV versions show the project.
 // Add cv: false to keep a project out of the CV, so that every version stays at two pages.
@@ -161,9 +170,9 @@ export const projects = [
   {
     title: "Eseqr",
     icon: "graduation-cap",
-    text: "An academic platform focused on secure student data and engagement tools. I worked on it as a developer.",
-    roles: ["Built"],
-    link: { label: "Visit e-SeQR", url: "https://e-seqr.com/" },
+    text: "A record authentication system that uses encrypted QR codes to check IDs, diplomas and other records. I was one of the junior developers and worked on the coding and the testing.",
+    roles: ["Built", "Tested"],
+    link: { label: "See the Eseqr project", url: "#eseqr" },
   },
   {
     title: "Gold & EURUSD Trading Dashboard",
