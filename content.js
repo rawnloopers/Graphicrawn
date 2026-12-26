@@ -131,6 +131,7 @@ export const eseqr = {
     "Lets members keep track of their own records.",
     "Shows activity and analytics to members and institutions.",
   ],
+  result: "The product is finished and online at e-seqr.com.",
   screens: [
     { image: "images/eseqr-home.webp", width: 640, height: 993, phone: true, sample: false, text: "Home page, with a button to scan a code", alt: "The e-SeQR home page on a phone, with sign-in steps and a Scan Now button." },
     { image: "images/eseqr-about.webp", width: 640, height: 993, phone: true, sample: false, text: "What the product is for", alt: "A page introducing the Electronic Secure QR-Code as a way to counter fake records." },
@@ -172,10 +173,32 @@ export const capstones = {
   ],
 };
 
-// icon is a name from icons.js. To show a screenshot in its place, add image: "images/your-file.jpg".
+// Strongest first. Projects with an image are the featured ones: they come first on the Work page with their
+// screenshot, and the first three also show on Home. The rest are listed under "More projects" with their icon.
+// icon is a name from icons.js. alt describes the image, caption is an optional note under it, and result is an optional line on how it turned out.
 // status is optional. roles can be "Built", "Tested" and "Designed". They also decide which CV versions show the project.
-// Add cv: false to keep a project out of the CV, so that every version stays at two pages.
+// Add cv: false to keep a project out of the CV, so that every version stays at two pages. Add work: false to show it only in the CV.
 export const projects = [
+  {
+    title: "TIMO",
+    icon: "users",
+    text: "A web-based information management system for the MSU-Marawi Faculty Union. My capstone project: I designed, built and tested it.",
+    roles: ["Built", "Tested", "Designed"],
+    link: { label: "See the TIMO project", url: "#timo" },
+    result: "Six union members and officers tried it and rated it 4.6 out of 5.",
+    image: "images/timo-home.webp",
+    alt: "The TIMO welcome page, with a log in button over a photo of a campus building.",
+  },
+  {
+    title: "Eseqr",
+    icon: "graduation-cap",
+    text: "A record authentication system by ITS Marawi that uses encrypted QR codes to check IDs, diplomas and other records. I was one of the junior developers and worked on the coding and the testing.",
+    roles: ["Built", "Tested"],
+    link: { label: "See the Eseqr project", url: "#eseqr" },
+    result: "Finished, and online at e-seqr.com.",
+    image: "images/eseqr-about.webp",
+    alt: "The e-SeQR website, with its shield logo on a phone, a tablet and two computer screens.",
+  },
   {
     title: "AMIGO AI",
     status: "In development",
@@ -183,19 +206,19 @@ export const projects = [
     text: "An AI-powered municipal ordinance and public service information assistant for Naawan, Misamis Oriental.",
     roles: ["Built"],
     link: { label: "See the AMIGO AI project", url: "#amigo" },
+    image: "images/amigo-home.webp",
+    alt: "The design of the AMIGO home screen, with a box to type a question.",
   },
   {
-    title: "TIMO",
-    icon: "users",
-    text: "A web-based information management system for the MSU-Marawi Faculty Union. My capstone project: I designed, built and tested it.",
-    roles: ["Built", "Tested", "Designed"],
-    link: { label: "See the TIMO project", url: "#timo" },
-  },
-  {
-    title: "Ranao HRS",
-    icon: "building-2",
-    text: "A human resource system by ITS Marawi. I developed core modules, debugged them and automated their tests.",
-    roles: ["Built", "Tested"],
+    title: "Gold & EURUSD Trading Dashboard",
+    icon: "chart-candlestick",
+    text: "A personal research and UI project: one simple page that shows the news, bias, charts and risk that matter before a trade. I set the strategy, rules and design direction. Built with Claude.",
+    roles: ["Designed"],
+    link: { label: "See the dashboard project", url: "#dashboard" },
+    cv: false,
+    image: "images/trading-dashboard-summary.webp",
+    alt: "The dashboard’s summary page, with a chart for gold and one for EURUSD.",
+    caption: "Sample data",
   },
   {
     title: "Student capstone systems",
@@ -206,37 +229,16 @@ export const projects = [
     cv: false,
   },
   {
+    title: "Ranao HRS",
+    icon: "building-2",
+    text: "A human resource system by ITS Marawi. I developed core modules, debugged them and automated their tests.",
+    roles: ["Built", "Tested"],
+  },
+  {
     title: "MSU Naawan website",
     icon: "globe",
     text: "The university’s website, on WordPress and Elementor. I updated it, tested it before deployments and helped improve its user experience.",
     roles: ["Built", "Tested", "Designed"],
-  },
-  {
-    title: "Local RAG and NLP system",
-    icon: "search-check",
-    text: "Question answering that is grounded in documents and cites the ordinances it draws on.",
-    roles: ["Built"],
-  },
-  {
-    title: "AI agents",
-    icon: "bot",
-    text: "Multi-agent workflows, explored and implemented with CrewAI.",
-    roles: ["Built"],
-  },
-  {
-    title: "Eseqr",
-    icon: "graduation-cap",
-    text: "A record authentication system by ITS Marawi that uses encrypted QR codes to check IDs, diplomas and other records. I was one of the junior developers and worked on the coding and the testing.",
-    roles: ["Built", "Tested"],
-    link: { label: "See the Eseqr project", url: "#eseqr" },
-  },
-  {
-    title: "Gold & EURUSD Trading Dashboard",
-    icon: "chart-candlestick",
-    text: "A personal research and UI project: one simple page that shows the news, bias, charts and risk that matter before a trade. I set the strategy, rules and design direction. Built with Claude.",
-    roles: ["Designed"],
-    link: { label: "See the dashboard project", url: "#dashboard" },
-    cv: false,
   },
   {
     title: "Playwright practice",
@@ -258,6 +260,20 @@ export const projects = [
     text: "Drone and travel videos about quiet, everyday places, published on TikTok and Facebook.",
     roles: [],
     link: { label: "Visit the studio page", url: "#studio" },
+  },
+  {
+    title: "Local RAG and NLP system",
+    icon: "search-check",
+    text: "Question answering that is grounded in documents and cites the ordinances it draws on.",
+    roles: ["Built"],
+    work: false,
+  },
+  {
+    title: "AI agents",
+    icon: "bot",
+    text: "Multi-agent workflows, explored and implemented with CrewAI.",
+    roles: ["Built"],
+    work: false,
   },
 ];
 

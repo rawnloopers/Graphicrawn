@@ -176,11 +176,24 @@ nav .icon { display: none; }
 
 /* Work */
 .list-title { margin-bottom: 2.5rem; font-size: 1.5rem; }
-.projects > li { display: grid; grid-template-columns: auto 1fr 17rem; gap: 1rem 2.5rem; padding-block: 2.75rem; }
+.projects > li { display: grid; grid-template-columns: auto 1fr 14rem; gap: 1rem 2.5rem; padding-block: 2.75rem; }
 .projects h3 { margin-bottom: 0.5rem; }
 .roles { display: grid; grid-template-columns: repeat(3, 1fr); color: var(--navy); font-weight: 600; }
 .roles .second { grid-column: 2; }
 .roles .third { grid-column: 3; }
+.projects figure, .cards figure { margin: 0; }
+.projects figure img, .cards img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; object-position: left top; }
+.projects figcaption, .cards figcaption { margin-top: 0.4rem; color: var(--quiet); font-size: 0.95rem; }
+.featured > li { grid-template-columns: 17rem 1fr 14rem; }
+.rows .result, .cards .result { margin-top: 0.4rem; color: var(--ink); }
+
+/* Best work on Home */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem; }
+.cards figure { margin-bottom: 1.1rem; }
+.cards h3 { margin-bottom: 0.35rem; }
+.cards p { color: var(--quiet); }
+.cards .status { color: var(--navy); font-weight: 600; }
+.cards .more { margin-top: 0.4rem; }
 
 /* Skills */
 .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; }
@@ -232,6 +245,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (max-width: 880px) {
   .split { grid-template-columns: 1fr; gap: 1.75rem; }
   .projects > li { grid-template-columns: auto 1fr; gap: 0.6rem 1.25rem; }
+  .featured > li { grid-template-columns: 14rem 1fr; }
   .projects > li > .roles { grid-column: 2; }
   .roles { display: flex; gap: 1.25rem; }
 }
@@ -258,6 +272,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .list-title { margin-bottom: 1.75rem; }
   .projects > li { grid-template-columns: 1fr; gap: 0.9rem; padding-block: 2.5rem; } /* the icon sits on top, so the text gets the full width */
   .projects > li > .roles { grid-column: 1; }
+  .cards { grid-template-columns: 1fr; }
   .skills { grid-template-columns: 1fr; gap: 1.75rem; }
   .systems { grid-template-columns: 1fr; gap: 1.1rem; }
   .checks { padding: 1.25rem; }

@@ -26,7 +26,7 @@ const roles = [
   { match: /\b(design|designs|designed|designer|designing|ux|ui|logo|logos|branding|graphics?)\b/, answer: () => `Projects designed: ${byRole("Designed")}.\n${skillText("Designing")}` },
   { match: /\b(build|built|building|develop|developed|developer|development|code|coding|program|programming|frontend|backend|full-?stack)\b/, answer: () => `Projects built: ${byRole("Built")}.\n${skillText("Building")}` },
   { match: /\b(skills?|tools?|technolog(y|ies)|stack|languages?)\b/, answer: () => skills.map((s) => `${s.title}: ${s.text}`).join("\n") },
-  { match: /\b(projects?|portfolio|work)\b/, answer: () => `Projects on this site: ${list(projects.map((p) => p.title))}.` },
+  { match: /\b(projects?|portfolio|work)\b/, answer: () => `Projects on this site: ${list(projects.filter((p) => p.work !== false).map((p) => p.title))}.` },
   { match: /\b(who|about|yourself|rawnn|ron|rhasdy|ilupa)\b/, answer: () => `${profile.about} ${profile.lead}` },
 ];
 

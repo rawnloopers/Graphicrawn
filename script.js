@@ -37,14 +37,25 @@ const row = ({ title, sub, side, items, symbol, picture, more = [] }) => h("li",
 
 $("lead").textContent = profile.lead;
 $("about").textContent = profile.about;
-$("projects").append(...projects.map((p) => h("li", null,
-  p.image ? h("img", { src: p.image, alt: `Screenshot of ${p.title}`, loading: "lazy" }) : icon(p.icon),
-  h("div", null,
-    h("h3", null, p.title),
-    p.status ? h("p", { class: "status" }, p.status) : null,
-    h("p", null, p.text),
-    p.link ? h("p", { class: "more" }, h("a", { href: p.link.url }, p.link.label)) : null),
-  h("p", { class: "roles" }, p.roles.flatMap((role) => [h("span", { class: columns[role] }, role), " "])))));
+const shownProjects = projects.filter((p) => p.work !== false);
+const featured = shownProjects.filter((p) => p.image);
+const projectPicture = (p) => h("figure", null,
+  h("img", { src: p.image, alt: p.alt, loading: "lazy" }),
+  p.caption ? h("figcaption", null, p.caption) : null);
+const projectText = (p) => [
+  h("h3", null, p.title),
+  p.status ? h("p", { class: "status" }, p.status) : null,
+  h("p", null, p.text),
+  p.result ? h("p", { class: "result" }, h("b", null, "Result: "), p.result) : null,
+  p.link ? h("p", { class: "more" }, h("a", { href: p.link.url }, p.link.label)) : null,
+];
+const projectRow = (p) => h("li", null,
+  p.image ? projectPicture(p) : icon(p.icon),
+  h("div", null, projectText(p)),
+  h("p", { class: "roles" }, p.roles.flatMap((role) => [h("span", { class: columns[role] }, role), " "])));
+$("featured-projects").append(...featured.map(projectRow));
+$("projects").append(...shownProjects.filter((p) => !p.image).map(projectRow));
+$("home-projects").append(...featured.slice(0, 3).map((p) => h("li", null, projectPicture(p), projectText(p))));
 $("service-list").append(...services.map((s) => row({
   title: s.title, sub: s.text, symbol: s.icon,
   more: s.link ? [h("p", { class: "more" }, h("a", { href: s.link.url }, s.link.label))] : [],
@@ -129,7 +140,7 @@ $("videos-button").addEventListener("click", () => {
 
 /* Projects with their own page */
 function fillProject(id, project, link) {
-  for (const part of ["name", "type", "status", "note", "problem", "role", "tools", "stage"]) {
+  for (const part of ["name", "type", "status", "note", "problem", "role", "tools", "stage", "result"]) {
     if (project[part]) $(`${id}-${part}`).textContent = project[part];
   }
   for (const part of ["features", "learned", "results", "steps"]) {
