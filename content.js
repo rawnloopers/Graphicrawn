@@ -161,6 +161,7 @@ export const capstones = {
     { title: "Schools and students", systems: [
       { title: "Digital Election System", text: "Elections for the Supreme Student Council of MSU Naawan." },
       { title: "Chronicase", text: "A digital yearbook for Naawan Central School." },
+      { title: "EduFinance", text: "Financial management for Naawan Central School." },
       { title: "Student Records Management System" },
       { title: "Learners’ Information System" },
     ] },
@@ -223,7 +224,7 @@ export const projects = [
   {
     title: "Student capstone systems",
     icon: "list-checks",
-    text: "Twelve systems built by BSIT students at MSU Naawan, for health care, schools, local government and tourism. I test them and report what needs fixing.",
+    text: "Thirteen systems built by BSIT students at MSU Naawan, for health care, schools, local government and tourism. I test them and report what needs fixing.",
     roles: ["Tested"],
     link: { label: "See the systems I tested", url: "#capstones" },
     cv: false,
@@ -324,7 +325,7 @@ export const experience = [
     dates: "Dec 2024 to present",
     link: { label: "See the systems I tested", url: "#capstones" },
     points: [
-      "Test student capstone projects by hand (twelve so far) and document their defects.",
+      "Test student capstone projects by hand (thirteen so far) and document their defects.",
       "Review functionality, usability and compliance with project requirements.",
       "Give student developers structured feedback as QA reviewer and technical adviser.",
     ],
