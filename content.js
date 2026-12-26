@@ -315,6 +315,7 @@ export const certificates = [
     { title: "Project Execution: Running the Project", status: "Oct 2025", file: "certificates/project-execution.pdf", preview: "certificates/project-execution.webp", verify: "https://coursera.org/verify/W0DAIJ9X5OSV" },
     { title: "Agile Project Management", status: "Oct 2025", file: "certificates/agile-project-management.pdf", preview: "certificates/agile-project-management.webp", verify: "https://coursera.org/verify/WRGK9UHEJJ74" },
     { title: "Capstone: Applying Project Management in the Real World", status: "Jun 2026", file: "certificates/capstone-project-management.pdf", preview: "certificates/capstone-project-management.webp", verify: "https://coursera.org/verify/E43YA7MZNY50" },
+    { title: "Accelerate Your Job Search with AI", status: "Jun 2026", file: "certificates/accelerate-your-job-search-with-ai.pdf", preview: "certificates/accelerate-your-job-search-with-ai.webp", verify: "https://coursera.org/verify/3QSFMX8O5E50" },
   ] },
   { title: "Google AI Essentials", issuer: "Google on Coursera, 5 courses, with Credly badge", status: "Jun 2026", file: "certificates/google-ai-essentials.pdf", preview: "certificates/google-ai-essentials.webp", verify: "https://coursera.org/verify/specialization/ZHMBSB0JFOV1", courses: [
     { title: "Introduction to AI", status: "Jun 2026", file: "certificates/introduction-to-ai.pdf", preview: "certificates/introduction-to-ai.webp", verify: "https://coursera.org/verify/S8SEYLC3UYOD" },
