@@ -7,7 +7,7 @@ const list = (items) => new Intl.ListFormat("en").format(items);
 const byRole = (role) => list(projects.filter((p) => p.roles.includes(role)).map((p) => (p.status ? `${p.title} (${p.status.toLowerCase()})` : p.title)));
 const skillText = (title) => skills.find((s) => s.title === title)?.text ?? "";
 
-const common = new Set("a about an and any are as at be by can com did do does for from get has have he her his how i in is it know me my of on or rawnn ron rhasdy ilupa she tell that the their them there they this to use used was web what when where which who with work worked you your worked do kind of local much any good many ever system website project projects practice student students systems".split(" "));
+const common = new Set("a about an and any are as at be by can com did do does for from get has have he her his how i in is it job know me my of on or rawnn ron rhasdy ilupa she tell that the their them there they this to use used was web what when where which who with work worked you your worked do kind of local much any good many ever system website project projects practice student students systems".split(" "));
 
 // Checked in order, so the more specific topics come first.
 const topics = [
@@ -20,7 +20,7 @@ const topics = [
 ];
 const jobs = () => experience.map((e) => `${e.title}, ${e.place}, ${e.dates}`).join("\n");
 const roles = [
-  { match: /\b(ai|artificial|intelligence|llms?|agents?)\b/, answer: () => `${skillText("Artificial intelligence")}\nProjects: ${list(["AMIGO AI", "Local RAG and NLP system", "AI agents"].filter((t) => projects.some((p) => p.title === t)))}.` },
+  { match: /\b(ai|artificial|intelligence|llms?|agents?)\b/, answer: () => `${skillText("Artificial intelligence")}\nProjects: ${list(["AMIGO AI", "Job Finder", "Local RAG and NLP system", "AI agents"].filter((t) => projects.some((p) => p.title === t)))}.` },
   { match: /\b(worked|jobs?|career|history|employers?|experience|background)\b/, answer: jobs },
   { match: /\b(test|tests|tested|testing|tester|qa|quality|automation|debug|debugging|bugs?)\b/, answer: () => `Projects tested: ${byRole("Tested")}.\n${skillText("Testing")}` },
   { match: /\b(design|designs|designed|designer|designing|ux|ui|logo|logos|branding|graphics?)\b/, answer: () => `Projects designed: ${byRole("Designed")}.\n${skillText("Designing")}` },

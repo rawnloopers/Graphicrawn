@@ -1,5 +1,5 @@
 import {
-  profile, services, studio, amigo, timo, eseqr, dashboard, capstones, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
+  profile, services, studio, amigo, timo, eseqr, jobfinder, dashboard, capstones, projects, skills, experience, education, certificates, eligibility, cvVersions, assistantUrl,
 } from "./content.js";
 import { icon } from "./icons.js";
 import { lookUp } from "./lookup.js";
@@ -158,6 +158,7 @@ function fillProject(id, project, link) {
 fillProject("amigo", amigo, "figma");
 fillProject("timo", timo);
 fillProject("eseqr", eseqr, "website");
+fillProject("jobfinder", jobfinder);
 fillProject("dashboard", dashboard, "live");
 fillProject("capstones", capstones);
 $("capstones-groups").append(...capstones.groups.flatMap((group) => [
