@@ -89,6 +89,33 @@ export const amigo = {
   ],
 };
 
+// Job Finder has its own page. The app is private because it holds real CVs and applications, so its address is left out on purpose.
+// The screens use made-up people, jobs and companies. Never use screens with real applications.
+export const jobfinder = {
+  name: "Job Finder",
+  type: "A private web app for my own job search",
+  problem: "Looking for work means checking many job sites, working out which employers are real, writing a new letter each time and remembering what was sent where. I wanted all of that in one simple place.",
+  role: "I decided what it does, set its rules and shaped the design through testing and feedback. Built with Claude.",
+  features: [
+    "Gathers jobs from several job sites and puts work-from-home and part-time ones first.",
+    "Scores how well each job fits my profile, and says why.",
+    "Flags warning signs in a job post and shows what was found about the company.",
+    "Keeps a draft letter for each job. I read it, edit it and approve it before anything is sent.",
+    "Tracks each application from approval to interview to result.",
+    "Suggests what to improve, and gives a preparation plan when there is an interview.",
+    "Leaves sites that do not allow bots alone, and links to them so I can search them myself.",
+    "Works on phone and desktop, behind a login.",
+  ],
+  tools: "Claude, JavaScript, Node.js, HTML/CSS, PostgreSQL on Neon, and Render for hosting.",
+  stage: "It is online and private, because it holds my CVs and contact details. That is why there is no link to it here.",
+  screens: [
+    { image: "images/job-finder-applications.webp", width: 1400, height: 1050, text: "Applications, with a letter waiting for approval", alt: "The Applications page, with a list of jobs and their match scores beside a draft letter that needs approval." },
+    { image: "images/job-finder-jobs.webp", width: 1400, height: 1050, text: "Jobs, with a match score and a company check", alt: "The Jobs page, with a list of jobs beside the reasons one of them fits and whether it is safe to apply." },
+    { image: "images/job-finder-phone-applications.webp", width: 640, height: 1385, phone: true, text: "Applications on a phone", alt: "The Applications page on a phone, with three letters to approve and the menu at the bottom." },
+    { image: "images/job-finder-phone-plan.webp", width: 640, height: 1385, phone: true, text: "Preparation plan for an interview", alt: "A preparation plan on a phone, with details to confirm, what to learn about the company and questions to practice." },
+  ],
+};
+
 // TIMO has its own page. The screens show test accounts only. Never use screens with real members' details.
 export const timo = {
   name: "TIMO",
@@ -210,6 +237,17 @@ export const projects = [
     link: { label: "See the AMIGO AI project", url: "#amigo" },
     image: "images/amigo-home.webp",
     alt: "The design of the AMIGO home screen, with a box to type a question.",
+  },
+  {
+    title: "Job Finder",
+    icon: "briefcase",
+    text: "A private web app for my own job search. It gathers jobs that fit me, checks the companies, and keeps letters, applications and interview plans in one place. I set what it does and its rules. Built with Claude.",
+    roles: ["Designed"],
+    link: { label: "See the Job Finder project", url: "#jobfinder" },
+    cv: false,
+    image: "images/job-finder-applications.webp",
+    alt: "The Applications page, with a list of jobs and a draft letter waiting for approval.",
+    caption: "Sample data",
   },
   {
     title: "Gold & EURUSD Trading Dashboard",
