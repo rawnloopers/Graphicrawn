@@ -184,7 +184,8 @@ function renderCv() {
         h("a", { href: `mailto:${profile.email}` }, profile.email),
         " ", h("a", { href: `mailto:${profile.otherEmail}` }, profile.otherEmail),
         profile.links.filter((l) => l.label !== "Instagram")
-          .flatMap((l) => [" ", h("a", { href: l.url }, l.url.replace(/^https:\/\/(www\.)?/, ""))]))),
+          .flatMap((l) => [" ", h("a", { href: l.url }, l.url.replace(/^https:\/\/(www\.)?/, ""))]),
+        " ", h("span", null, "Portfolio: ", h("a", { href: profile.site }, profile.site.replace(/^https:\/\/|\/$/g, ""))))),
     cvPart("Summary", [h("p", null, version.summary)]),
     cvPart("Experience", experience.map((e) => cvItem({ title: e.title, side: e.dates, text: e.place, items: e.points }))),
     cvPart("Skills", [...skills.filter(fits), ...skills.filter((s) => !fits(s))].map((s) => cvItem({ title: s.title, text: s.text }))),

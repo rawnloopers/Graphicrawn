@@ -10,6 +10,7 @@ export const profile = {
   about: "I’m an IT professional with experience in software testing, web administration and software development. I also design as Graphicrawn and publish drone and travel videos as Studio LandTao.",
   email: "rawnrusdee11@gmail.com",
   otherEmail: "rawnrusdee711@gmail.com",
+  site: "https://rawnloopers.github.io/Graphicrawn/",
   links: [
     { label: "GitHub", url: "https://github.com/rawnloopers" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/ron-rhasdy-a-ilupa-4a3938270" },
