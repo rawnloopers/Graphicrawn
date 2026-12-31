@@ -12,12 +12,12 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314285A'/%3E%3Cpath d='M9 25V7h8a6 6 0 0 1 1 11.9L24 25h-5l-5-6v6z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <!-- When files change together, give every v= below the same new value, so that a phone never mixes old and new files. -->
-  <link rel="stylesheet" href="style.css?v=2026-12-31b">
+  <link rel="stylesheet" href="style.css?v=2026-12-31c">
   <script type="importmap">
   { "imports": {
-    "./content.js": "./content.js?v=2026-12-31b",
-    "./lookup.js": "./lookup.js?v=2026-12-31b",
-    "./icons.js": "./icons.js?v=2026-12-31b"
+    "./content.js": "./content.js?v=2026-12-31c",
+    "./lookup.js": "./lookup.js?v=2026-12-31c",
+    "./icons.js": "./icons.js?v=2026-12-31c"
   } }
   </script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || document.documentElement.dataset.theme || ""; } catch {}</script>
@@ -312,6 +312,44 @@
   </section>
 </div>
 
+<div id="carhome" class="page project" data-menu="work" hidden>
+  <div class="wrap title">
+    <h1 id="carhome-name"></h1>
+    <p id="carhome-type" class="lead"></p>
+    <p id="carhome-status" class="status"></p>
+    <p class="actions">
+      <a class="button plain" href="#work">All projects</a>
+    </p>
+  </div>
+  <section class="wrap split band">
+    <h2>The problem</h2>
+    <p id="carhome-problem"></p>
+    <h2>My role</h2>
+    <p id="carhome-role"></p>
+    <h2>What it does</h2>
+    <ul id="carhome-features" class="points"></ul>
+  </section>
+  <section class="tinted band">
+    <div class="wrap split">
+      <h2>Screens</h2>
+      <div>
+        <p>These are design previews. The time, speed and sound settings are examples.</p>
+        <div id="carhome-screens" class="screens"></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap split band">
+    <h2>Versions</h2>
+    <ul id="carhome-versions" class="points"></ul>
+    <h2>What testing showed</h2>
+    <ul id="carhome-learned" class="points"></ul>
+    <h2>Tools</h2>
+    <p id="carhome-tools"></p>
+    <h2>Where it stands</h2>
+    <p id="carhome-stage"></p>
+  </section>
+</div>
+
 <div id="dashboard" class="page project" data-menu="work" hidden>
   <div class="wrap title">
     <h1 id="dashboard-name"></h1>
@@ -472,6 +510,6 @@
   </div>
 </footer>
 
-<script type="module" src="script.js?v=2026-12-31b"></script>
+<script type="module" src="script.js?v=2026-12-31c"></script>
 </body>
 </html>

@@ -117,6 +117,46 @@ export const jobfinder = {
   ],
 };
 
+// Car Home has its own page. The screens are design previews, not photos from the car. If you add a photo, keep the plate number out of it.
+// Leave CarPlay out until it works on the stereo. When a new version is in use, add it to versions and change status.
+export const carhome = {
+  name: "Car Home",
+  type: "A lightweight home screen for an old Android car stereo",
+  status: "Version 1.5, December 2026",
+  problem: "My car’s 2019 Android stereo has only 1 GB of memory, and its original home screen felt heavy. I wanted a simple, fast one that looks like it belongs in a modern car, and Android Auto from my phone, without buying a new stereo.",
+  role: "I set the requirements, chose the layouts and tested it in my own car, then used what I found to decide each new version. AI (Claude) helped write the code.",
+  features: [
+    "One large button to connect the phone or go back to Android Auto, which runs in the open-source app Open Headunit.",
+    "Shortcuts to music, radio, Bluetooth, video and the dashcam app, with every other app one tap away.",
+    "Live speed in km/h from the stereo’s GPS.",
+    "Maps, Home and Work buttons that open directions in one tap.",
+    "Music controls and a voice assistant button on the home screen.",
+    "An equalizer button that opens the stereo’s own equalizer, or a simple built-in one.",
+    "Shows the right date even when the stereo’s clock falls back to 2007.",
+    "Big buttons that are easy to tap in the car, in colors matched to its paint.",
+    "Very small: the whole app is about 140 KB.",
+  ],
+  versions: [
+    "1.0: The first home screen, with app shortcuts, music controls, directions and voice.",
+    "1.1: Live speed from GPS.",
+    "1.2: The right date, even when the stereo’s clock is wrong.",
+    "1.3: Separate Maps, Home and Work buttons, a sign that shows when the phone is connected, and less memory use.",
+    "1.4: The equalizer button.",
+    "1.5: One phone button instead of two, faster settings, and an option to correct the stereo’s own date.",
+  ],
+  learned: [
+    "Two phone buttons and a “Where to?” card were confusing in use, so I replaced them with one phone button and clear Maps, Home and Work buttons.",
+    "The first Android Auto app I tried would not install on this stereo, so I switched to Open Headunit.",
+    "The stereo went back to 2007 after every restart. The cause was most likely an old GPS date limit, so Car Home now corrects the date it shows.",
+  ],
+  tools: "Claude, Java, Android and Open Headunit.",
+  stage: "Wireless and wired Android Auto both work on the stereo. I’m still checking the newest features in the car.",
+  screens: [
+    { image: "images/car-home-screen.webp", width: 1024, height: 550, sample: false, text: "Home screen with a phone connected", alt: "The Car Home screen, with a large phone connection card, the time, speed, maps, voice and music buttons." },
+    { image: "images/car-home-equalizer.webp", width: 1024, height: 550, sample: false, text: "Built-in equalizer", alt: "The equalizer screen, with Flat, Bass, Vocal and Treble buttons above five sliders." },
+  ],
+};
+
 // TIMO has its own page. The screens show test accounts only. Never use screens with real members' details.
 export const timo = {
   name: "TIMO",
@@ -255,6 +295,7 @@ export const projects = [
     icon: "car",
     text: "A lightweight home screen for a 2019 Android car stereo with 1 GB of memory. I set the requirements, directed the design and tested it in my own car, using AI to help write the code.",
     roles: ["Tested", "Designed"],
+    link: { label: "See the Car Home project", url: "#carhome" },
     result: "Paired with the open-source app Open Headunit, the stereo now runs wireless and wired Android Auto, with no new hardware.",
     cv: false,
     image: "images/car-home.webp",
