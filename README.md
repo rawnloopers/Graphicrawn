@@ -2,7 +2,7 @@
 
 The portfolio of Ron Rhasdy A. Ilupa. It is a plain HTML, CSS and JavaScript site with no build step.
 
-- **Change what it says:** edit [`content.js`](content.js). The page, the CV and the assistant all read from it. The email address and the page headings are in `index.html`.
+- **Change what it says:** edit [`content.js`](content.js). The page, the CV and the assistant all read from it. The email address and the page headings are in `index.html`. The portfolio address on the CV is `site` in `content.js`; if the site moves, change it there. Keep each CV version to two pages.
 - **Add a project screenshot:** upload it to the `images` folder, then add `image: "images/your-file.jpg"` and an `alt` description to the project in `content.js`. The project then moves up to "Best work". The first three there also show on Home.
 - **Add a certificate:** upload it to [`certificates`](certificates), then add a line to `certificates` in `content.js`.
 - **Change more than one file:** also give every `v=` in `index.html` the same new value, so that phones do not mix old and new files.
