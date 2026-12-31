@@ -136,14 +136,16 @@ export const carhome = {
     "Big buttons that are easy to tap in the car, in colors matched to its paint.",
     "Very small: the whole app is about 140 KB.",
   ],
+  // Each version shows its own home screen. alt describes the picture.
   versions: [
-    "1.0: The first home screen, with app shortcuts, music controls, directions and voice.",
-    "1.1: Live speed from GPS.",
-    "1.2: The right date, even when the stereo’s clock is wrong.",
-    "1.3: Separate Maps, Home and Work buttons, a sign that shows when the phone is connected, and less memory use.",
-    "1.4: The equalizer button.",
-    "1.5: One phone button instead of two, faster settings, and an option to correct the stereo’s own date.",
+    { title: "1.0", text: "The first home screen, with app shortcuts, music controls, directions and voice.", image: "images/car-home-1-0.webp", alt: "Version 1.0, with two phone buttons on one card, a “Where to?” card, the time and a large music card." },
+    { title: "1.1", text: "Live speed from GPS.", image: "images/car-home-1-1.webp", alt: "Version 1.1, with a speed card added between the time and the music controls." },
+    { title: "1.2", text: "The right date, even when the stereo’s clock is wrong. The home screen looks the same as 1.1.", image: "images/car-home-1-1.webp", alt: "Version 1.2, with the same home screen as version 1.1." },
+    { title: "1.3", text: "Separate Maps, Home and Work buttons, a sign that shows when the phone is connected, and less memory use.", image: "images/car-home-1-3.webp", alt: "Version 1.3, with Maps, Home and Work buttons in place of the “Where to?” card." },
+    { title: "1.4", text: "The equalizer button.", image: "images/car-home-1-4.webp", alt: "Version 1.4, with an Equalizer button beside Settings." },
+    { title: "1.5", text: "One phone button instead of two, faster settings, and an option to correct the stereo’s own date.", image: "images/car-home-screen.webp", alt: "Version 1.5, with one card that shows a phone linked to a car." },
   ],
+  versionsNote: "These are design previews too. Versions 1.0 to 1.4 show a CarPlay button, but CarPlay is not working on this stereo.",
   learned: [
     "Two phone buttons and a “Where to?” card were confusing in use, so I replaced them with one phone button and clear Maps, Home and Work buttons.",
     "The first Android Auto app I tried would not install on this stereo, so I switched to Open Headunit.",

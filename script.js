@@ -144,7 +144,7 @@ function fillProject(id, project, link) {
   for (const part of ["name", "type", "status", "note", "problem", "role", "tools", "stage", "result"]) {
     if (project[part]) $(`${id}-${part}`).textContent = project[part];
   }
-  for (const part of ["features", "versions", "learned", "results", "steps"]) {
+  for (const part of ["features", "learned", "results", "steps"]) {
     if (project[part]) $(`${id}-${part}`).append(...project[part].map((item) => h("li", null, item)));
   }
   if (project[link]) {
@@ -160,6 +160,11 @@ fillProject("timo", timo);
 fillProject("eseqr", eseqr, "website");
 fillProject("jobfinder", jobfinder);
 fillProject("carhome", carhome);
+$("carhome-versions-note").textContent = carhome.versionsNote;
+$("carhome-versions").append(...carhome.versions.map((v) => h("li", null,
+  h("img", { src: v.image, width: 1024, height: 550, alt: v.alt, loading: "lazy" }),
+  h("h3", null, `Version ${v.title}`),
+  h("p", null, v.text))));
 fillProject("dashboard", dashboard, "live");
 fillProject("capstones", capstones);
 $("capstones-groups").append(...capstones.groups.flatMap((group) => [
