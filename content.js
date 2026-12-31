@@ -251,6 +251,17 @@ export const projects = [
     caption: "Sample data",
   },
   {
+    title: "Car Home: a new life for an old car stereo",
+    icon: "car",
+    text: "A lightweight home screen for a 2019 Android car stereo with 1 GB of memory. I set the requirements, directed the design and tested it in my own car, using AI to help write the code.",
+    roles: ["Tested", "Designed"],
+    result: "Paired with the open-source app Open Headunit, the stereo now runs wireless and wired Android Auto, with no new hardware.",
+    cv: false,
+    image: "images/car-home.webp",
+    alt: "The Car Home screen, with a large phone connection card, the time, speed, maps, voice and music buttons.",
+    caption: "Design preview",
+  },
+  {
     title: "Gold & EURUSD Trading Dashboard",
     icon: "chart-candlestick",
     text: "A personal research and UI project: one simple page that shows the news, bias, charts and risk that matter before a trade. I set the strategy, rules and design direction. Built with Claude.",
